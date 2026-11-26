@@ -388,7 +388,7 @@
     try {
       const im = await loadImage(fileObj);
       const base = slug(p.title);
-      const still = await encode(im, 1920), thumb = await encode(im, 1280);
+      const still = await encode(im, 1920), thumb = await encode(im, 960);
       const stillName = `${base}-still.${still.ext}`, thumbName = `${base}-thumb.${thumb.ext}`;
       p.img = "img/" + stillName; p.thumb = "img/" + thumbName;
       newImgs[p.img] = URL.createObjectURL(still.blob); newImgs[p.thumb] = URL.createObjectURL(thumb.blob);

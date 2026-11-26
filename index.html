@@ -242,18 +242,21 @@
  ]
 }
 </script>
-<link rel="stylesheet" href="style.css?v=1126b">
+<link rel="preload" href="fonts/unbounded.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=1126c">
 </head>
 <body>
 
 <!-- ============ FIXE UI (Logo links, Links rechts) ============ -->
 <a class="corner-logo" id="cornerLogo" href="#top" aria-label="Nach oben" data-en-aria="Back to top" tabindex="-1"><svg viewBox="0 0 94.5 80.31" width="47" height="40" aria-hidden="true"><path d="M6.84,80.3c-10.08.4-7.4-11.31-2.26-16.05,6.68-7.39,18.55-9.07,25.42-15.79C45.25,13.9,46.62,4.96,44.59,3.79c-.72-.42-1.63.21-5.93,2.68-6.16,3.54-8.05,4.4-10.45,4.79-1.48.24-4.75.57-5.05-.31-.5-1.5,7.96-5.6,13.77-7.86,6.62-2.58,10-3.95,11.67-2.49,3.17,2.77.32,10.95-3.57,21.81-5.45,15.21-10.72,22.55-7.89,25.73,2.82,3.17,11.51-.4,13.12,3.08.26.56.41,1.47-.01,2.01-1.02,1.3-4.34-.89-8.96-.21,0,0-1.47.22-3.64,1.12-9.3,3.85-19,25.69-30.8,26.17ZM5.1,76.26c2.73,1.79,8.89-2.65,12.24-6.32,3.38-3.7,6.96-9.97,5.49-11.36-2.5-2.38-20.27,8.82-18.95,15.64.05.24.27,1.42,1.22,2.04Z"/><path d="M58.27,70.16c-1.26-.02-3.32-.33-4.95-1.84-9.28-8.6,10.54-45.54,22.24-49.03.53-.16,1.82-.53,2.35.06,2.34,2.57-13.9,19.18-11.55,21.86.42.48,1.51.61,4.23-.51C124.04,4.69,43.77.31,28.57,33.41c-4.54,11.07,11.21,17.29,6.89,18.25-9.28-1.59-11.83-11.57-8.4-20.17,15.71-38.8,108.12-28.05,46.48,11.27-.89,3.46,2.91,6.47,3.01,10.05.81,7.21-9.65,17.47-18.28,17.35ZM59.8,66.49c8.11-1.21,13.13-16.38,9.23-18.84-3.44-2.14-12.76,7.05-13.25,11.15-1.4,4.37.16,8.37,4.02,7.69Z"/></svg></a>
-<a class="side-logo" href="#top" aria-label="Nach oben" data-en-aria="Back to top">Jule Buchmann</a>
+<a class="skip" href="#arbeiten" data-en="Skip to work">Direkt zu den Arbeiten</a>
+<a class="side-logo" href="#top" aria-label="Jule Buchmann – nach oben" data-en-aria="Jule Buchmann – back to top">Jule Buchmann</a>
 <nav class="top-nav" aria-label="Hauptnavigation" data-en-aria="Main navigation">
   <a href="#arbeiten" data-en="Work">Arbeiten</a>
   <a href="#ueber-mich" data-en="About">Über mich</a>
   <a href="#kontakt" data-en="Contact">Kontakt</a>
-  <button class="lang" type="button" id="langBtn" lang="en" aria-label="Switch to English">EN</button>
+  <button class="lang" type="button" id="langBtn" lang="en" aria-label="EN – Switch to English">EN</button>
 </nav>
 <canvas class="iris" id="iris" aria-hidden="true"></canvas>
 <div class="grain" aria-hidden="true"></div>
@@ -309,9 +312,9 @@
       <span class="scatter scatter--w" aria-hidden="true" data-en="Ads">Werbung</span>
       <span class="scatter scatter--i" aria-hidden="true" data-en="Brand">Image</span>
       <span class="scatter scatter--t" aria-hidden="true" data-en="Sound">Ton</span>
-      <div class="reel__card reel__card--a fx fx--rain" data-par="-0.12" role="button" tabindex="0" aria-label="Regen am Fluss starten" data-en-aria="Make it rain by the river"><img src="img/making-picknick.webp" alt="Making-of: Dreh am Fluss mit Kamera und Tonangel" data-en-alt="Making-of: shooting by the river with camera and boom pole" width="1600" height="1000"><canvas class="fx__rain" aria-hidden="true"></canvas></div>
-      <div class="reel__card reel__card--b fx fx--lamp" data-par="0.10" role="button" tabindex="0" aria-label="Licht im Wohnzimmer an- und ausschalten" data-en-aria="Switch the living-room light on and off"><img src="img/making-holzstube.webp" alt="Making-of: Interview-Setup mit Licht in einer Holzstube" data-en-alt="Making-of: interview set-up with lights in a wood-panelled room" width="900" height="1200"><img class="fx__off" src="img/making-holzstube-aus.webp" alt="" aria-hidden="true" width="900" height="1200"></div>
-      <img class="reel__card reel__card--c" id="greenCard" data-par="-0.22" src="img/making-greenscreen.webp" alt="Making-of: Greenscreen-Dreh mit Filmklappe und Tonangel" data-en-alt="Making-of: green-screen shoot with clapperboard and boom pole" width="900" height="1200">
+      <div class="reel__card reel__card--a fx fx--rain" data-par="-0.12" role="button" tabindex="0" aria-label="Regen am Fluss starten" data-en-aria="Make it rain by the river"><img loading="lazy" decoding="async" src="img/making-picknick.webp" alt="Making-of: Dreh am Fluss mit Kamera und Tonangel" data-en-alt="Making-of: shooting by the river with camera and boom pole" width="1600" height="1000"><canvas class="fx__rain" aria-hidden="true"></canvas></div>
+      <div class="reel__card reel__card--b fx fx--lamp" data-par="0.10" role="button" tabindex="0" aria-label="Licht im Wohnzimmer an- und ausschalten" data-en-aria="Switch the living-room light on and off"><img loading="lazy" decoding="async" src="img/making-holzstube.webp" alt="Making-of: Interview-Setup mit Licht in einer Holzstube" data-en-alt="Making-of: interview set-up with lights in a wood-panelled room" width="900" height="1200"><img class="fx__off" loading="lazy" decoding="async" src="img/making-holzstube-aus.webp" alt="" aria-hidden="true" width="900" height="1200"></div>
+      <img class="reel__card reel__card--c" id="greenCard" data-par="-0.22" tabindex="0" role="button" aria-label="Greenscreen: Hintergrund wechseln" data-en-aria="Green screen: change the background" loading="lazy" decoding="async" src="img/making-greenscreen.webp" alt="Making-of: Greenscreen-Dreh mit Filmklappe und Tonangel" data-en-alt="Making-of: green-screen shoot with clapperboard and boom pole" width="900" height="1200">
     </div>
   </section>
 
@@ -322,7 +325,7 @@
       <span class="anchor" id="ueber-mich"></span>
       <div class="aboutme" id="aboutme">
         <figure class="aboutme__photo" id="focusFrame">
-          <img src="img/jule-portrait.webp" alt="Porträt von Jule Buchmann im Strickpullover auf einem Teppich" data-en-alt="Portrait of Jule Buchmann in a knitted jumper lying on a rug" width="1350" height="1080" id="focusImg">
+          <img loading="lazy" decoding="async" src="img/jule-portrait.webp" alt="Porträt von Jule Buchmann im Strickpullover auf einem Teppich" data-en-alt="Portrait of Jule Buchmann in a knitted jumper lying on a rug" width="1350" height="1080" id="focusImg">
           <span class="vf" id="viewfinder" aria-hidden="true">
             <i class="vf__c vf__c--tl"></i><i class="vf__c vf__c--tr"></i><i class="vf__c vf__c--bl"></i><i class="vf__c vf__c--br"></i>
             <i class="vf__af" id="vfAf"></i>
@@ -391,6 +394,7 @@
         <p id="plDesc"></p>
       </div>
       <div class="player__navs">
+        <button class="player__nav" type="button" id="plShare" aria-label="Link zu diesem Projekt kopieren" data-en-aria="Copy link to this project"><span class="sh-d" data-en="Copy link">Link kopieren</span><span class="sh-m" data-en="Share">Teilen</span></button>
         <button class="player__nav" type="button" id="plFull" aria-label="Video im Vollbild" data-en-aria="Full-screen video"><span data-en="Full screen">Vollbild</span> <svg class="ico" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true" focusable="false"><path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4"/></svg></button>
         <button class="player__nav" type="button" id="plPrev" aria-label="Vorheriges Projekt" data-en-aria="Previous project"><svg class="ico" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true" focusable="false"><path d="M14 8H2M7 3 2 8l5 5"/></svg> <span data-en="Previous">Zurück</span></button>
         <span class="player__count" id="plCount"></span>
@@ -400,6 +404,6 @@
   </div>
 </dialog>
 
-<script src="script.js?v=1126b"></script>
+<script src="script.js?v=1126c"></script>
 </body>
 </html>

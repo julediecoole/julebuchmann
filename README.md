@@ -23,12 +23,15 @@ Sprache: Umschalter **EN/DE** oben rechts; Texte im HTML als `data-en`, Projekte
 | Datei / Ordner | Inhalt |
 | --- | --- |
 | `index.html` | Aufbau aller Abschnitte, Logo als Inline-SVG, Player als `<dialog>` |
-| `style.css` | Gestaltung und Responsive Layout; Schriften Unbounded und Archivo als Base64 eingebettet |
+| `style.css` | Gestaltung und Responsive Layout |
 | `projekte.json` | Alle Projekte mit Texten auf Deutsch und Englisch (wird mit `admin/` bearbeitet) |
 | `admin/` | Mini-CMS: Editor für die Projekte, passwortgeschützt |
+| `fonts/` | Unbounded und Archivo als WOFF2 (werden vorab geladen) |
+| `404.html` | Fehlerseite im Look der Website (DE/EN) |
+| `styleguide.html` | Styleguide: Farben, Schriften, Logo, Bausteine, Raster, Bewegung |
 | `script.js` | Sprache DE/EN, lädt `projekte.json`, Scroll-Animationen (ein `requestAnimationFrame`-Loop), Bildwolke, Player, Easter Egg |
 | `img/` | Vorschau- und Standbilder (`*-thumb.webp`, `*-still.webp`), Making-of, Porträt, Greenscreen-Varianten, `schrift-loop.webp` (animierte Textur für die Video-Schrift) |
-| `.htaccess` | Server-Einstellungen: Dateitypen (wichtig für WebP auf dem iPhone), Komprimierung, Caching |
+| `.htaccess` | Server-Einstellungen: 404-Seite, Dateitypen, Komprimierung, Caching |
 | `favicon.svg`, `favicon-32.png`, `apple-touch-icon.png` | Icons |
 | `.github/workflows/deploy.yml` | Optionaler Upload zu Infomaniak per Knopfdruck (siehe unten) |
 
@@ -58,7 +61,7 @@ Das Showreel ist in `index.html` direkt verlinkt: `showreel-stumm.mp4` (1080p) u
 Die Projekte stehen nicht im Code, sondern in `projekte.json` (Deutsch und Englisch). Bearbeitet werden sie im Editor unter **julebuchmann.ch/admin/**:
 
 1. Projekt auswählen oder „+ Neues Projekt“, Texte auf Deutsch und Englisch ausfüllen.
-2. Standbild in das Feld ziehen: Der Editor verkleinert es im Browser und lädt `<name>-still.webp` (1920 px) und `<name>-thumb.webp` (1280 px) herunter.
+2. Standbild in das Feld ziehen: Der Editor verkleinert es im Browser und lädt `<name>-still.webp` (1920 px) und `<name>-thumb.webp` (960 px) herunter.
 3. Video fürs Web exportieren (H.264, 1080p, 4–6 Mbit/s) und in den Cloudflare-Bucket hochladen; den Dateinamen im Feld „Video“ eintragen.
 4. „projekte.json speichern“ → per Web FTP `projekte.json` in den Hauptordner und die Bilder nach `img/` hochladen.
 
@@ -82,6 +85,10 @@ Nach dem Hochladen auf Laptop und iPhone prüfen, bei Bedarf im privaten Fenster
 **Per GitHub Action (optional):** Actions → „Deploy zu Infomaniak“ → „Run workflow“.
 Braucht die Repository-Secrets `FTP_SERVER`, `FTP_USERNAME`, `FTP_PASSWORD`, `FTP_DIR`. Der Ordner `video/` wird dabei nie hochgeladen oder gelöscht.
 
+## Projekt-Links
+
+Jedes Projekt hat eine eigene Adresse: `julebuchmann.ch/?projekt=<titel-klein-mit-bindestrichen>`, z. B. `?projekt=oakley`. Im Player gibt es „Link kopieren“ (Handy: „Teilen“).
+
 ## Branches
 
 | Branch | Stand |
@@ -99,7 +106,7 @@ Braucht die Repository-Secrets `FTP_SERVER`, `FTP_USERNAME`, `FTP_PASSWORD`, `FT
 
 ## Schriften
 
-[Unbounded](https://github.com/googlefonts/unbounded) und [Archivo](https://github.com/Omnibus-Type/Archivo), beide unter der SIL Open Font License, als WOFF2 in `style.css` eingebettet.
+[Unbounded](https://github.com/googlefonts/unbounded) und [Archivo](https://github.com/Omnibus-Type/Archivo), beide unter der SIL Open Font License, als WOFF2 im Ordner `fonts/`.
 
 ## Entstehung
 

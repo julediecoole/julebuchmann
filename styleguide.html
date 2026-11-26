@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Styleguide – Jule Buchmann</title>
+<meta name="description" content="Gestaltungsregeln der Website julebuchmann.ch: Farben, Schriften, Bausteine, Bewegung.">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#000011">
+<style>
+  @font-face { font-family: "Archivo"; font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; src: url("fonts/archivo.woff2") format("woff2"); }
+  @font-face { font-family: "Unbounded"; font-weight: 200 900; font-display: swap; src: url("fonts/unbounded.woff2") format("woff2"); }
+  :root {
+    --ink: #000008; --blood: #000011; --ember: #b3ebe8; --bone: #80d8d4; --ash: #5a8f8c; --deco: #121a24; --paper: #e7e9df;
+    --display: "Unbounded", "Archivo", sans-serif; --sans: "Archivo", "Helvetica Neue", Arial, sans-serif;
+    --g: max(16px, env(safe-area-inset-left, 0px));
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--blood); color: var(--paper); font: 15px/1.55 var(--sans); -webkit-font-smoothing: antialiased; }
+  a { color: var(--bone); }
+  :focus-visible { outline: 2px solid var(--ember); outline-offset: 3px; }
+  .label { font: 800 11px/1.35 var(--sans); font-stretch: 125%; letter-spacing: .06em; text-transform: uppercase; color: var(--bone); margin: 0; }
+  .wrap { max-width: 1200px; margin: 0 auto; padding: 0 calc(var(--g) + 10px); }
+  header.hero { padding: 72px 0 40px; border-bottom: 1px solid var(--deco); }
+  header.hero h1 { font: 400 clamp(40px, 8vw, 110px)/1 var(--display); letter-spacing: -.03em; margin: 14px 0 18px; color: var(--bone); }
+  header.hero p { max-width: 60ch; color: #c9cbc2; margin: 0; }
+  nav.toc { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 28px; }
+  nav.toc a { font: 800 11px/1 var(--sans); font-stretch: 125%; letter-spacing: .08em; text-transform: uppercase; text-decoration: none; }
+  nav.toc a:hover { text-decoration: underline; text-underline-offset: 4px; }
+  section { padding: 64px 0; border-bottom: 1px solid var(--deco); }
+  section > .wrap > h2 { font: 400 clamp(28px, 4vw, 48px)/1.05 var(--display); letter-spacing: -.02em; margin: 10px 0 10px; color: var(--paper); }
+  .intro { max-width: 62ch; color: #b9bbb3; margin: 0 0 30px; }
+  .grid { display: grid; gap: 18px; }
+  .g3 { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+  .g2 { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+  .card { background: var(--ink); border: 1px solid var(--deco); border-radius: 10px; padding: 18px; }
+  .card h3 { margin: 0 0 6px; font: 800 12px/1.3 var(--sans); font-stretch: 125%; letter-spacing: .08em; text-transform: uppercase; color: var(--bone); }
+  .card p { margin: 0; color: #b9bbb3; font-size: 14px; }
+  code { font: 13px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--ember); }
+  /* Farben */
+  .sw { border-radius: 10px; overflow: hidden; border: 1px solid var(--deco); background: var(--ink); }
+  .sw__c { height: 110px; display: flex; align-items: flex-end; padding: 10px 12px; font: 400 22px/1 var(--display); }
+  .sw__t { padding: 12px; font-size: 13px; color: #b9bbb3; }
+  .sw__t b { display: block; color: var(--paper); font-size: 14px; }
+  .sw__t code { display: inline-block; margin-top: 4px; }
+  /* Typo */
+  .spec { display: grid; grid-template-columns: 210px 1fr; gap: 20px; align-items: baseline; padding: 20px 0; border-top: 1px solid var(--deco); }
+  @media (max-width: 700px) { .spec { grid-template-columns: 1fr; gap: 8px; } }
+  .spec__m { font-size: 13px; color: var(--ash); }
+  .spec__m b { color: var(--paper); display: block; font-size: 14px; }
+  .t-big { font: 400 clamp(25px, 4.5vw, 74px)/1.12 var(--display); letter-spacing: -.02em; margin: 0; max-width: 16ch; }
+  .t-name { font: 400 clamp(38px, 5.6vw, 96px)/1.04 var(--display); letter-spacing: -.02em; margin: 0; }
+  .t-scatter { font: 400 clamp(28px, 4.5vw, 74px)/1 var(--display); letter-spacing: -.02em; color: var(--bone); margin: 0; }
+  .t-body { font: 400 15px/1.5 var(--sans); max-width: 60ch; margin: 0; }
+  .t-cap { font: 800 10px/1.25 var(--sans); font-stretch: 125%; letter-spacing: .06em; text-transform: uppercase; color: var(--bone); margin: 0; }
+  .knock { background: #d9dde6 url("img/schrift-loop.webp") center / cover no-repeat; -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; }
+  /* Bausteine */
+  .demo { background: var(--blood); border: 1px dashed var(--deco); border-radius: 10px; padding: 22px; min-height: 120px; display: flex; flex-wrap: wrap; gap: 18px; align-items: center; }
+  .demo--light { background: var(--bone); color: var(--ink); }
+  .navl { font: 800 11px/1 var(--sans); font-stretch: 125%; letter-spacing: .08em; text-transform: uppercase; color: #fff; text-decoration: none; }
+  .navl:hover { text-decoration: underline; text-underline-offset: 4px; }
+  .lang { font: 800 11px/1 var(--sans); font-stretch: 125%; letter-spacing: .08em; color: #fff; background: none; border: 1px solid currentColor; border-radius: 3px; padding: 3px 5px 2px; cursor: pointer; }
+  .lang:hover { background: #fff; color: #000; }
+  .tile { position: relative; width: 260px; overflow: hidden; border: 0; padding: 0; background: none; cursor: pointer; transition: scale .3s; }
+  .tile:hover { scale: 1.03; }
+  .tile img { width: 100%; aspect-ratio: 16/10; object-fit: cover; display: block; }
+  .tile span { position: absolute; left: 0; right: 0; bottom: 0; padding: 28px 10px 9px; background: linear-gradient(to bottom, rgba(0,0,8,0), rgba(0,0,8,.85)); color: var(--bone); font: 800 10px/1.25 var(--sans); font-stretch: 125%; letter-spacing: .06em; text-transform: uppercase; text-align: left; }
+  .pbtn { font: 800 11px/1 var(--sans); font-stretch: 125%; letter-spacing: .1em; text-transform: uppercase; color: var(--bone); background: none; border: 0; border-bottom: 1px solid transparent; padding: 6px 0; cursor: pointer; }
+  .pbtn:hover { border-color: var(--bone); }
+  .mailbtn { font: 400 clamp(15px, 1.7vw, 22px)/1.1 var(--display); color: var(--bone); background: none; border: 0; border-bottom: 1px solid var(--bone); padding: 4px 0; cursor: pointer; }
+  .mitem { font: 800 11px/1 var(--sans); font-stretch: 125%; letter-spacing: .08em; text-transform: uppercase; color: var(--bone); background: none; border: 1px solid var(--bone); border-radius: 999px; padding: 10px 14px; cursor: pointer; text-decoration: none; }
+  .mitem:hover { background: var(--bone); color: var(--ink); }
+  .skipd { font: 800 12px/1 var(--sans); font-stretch: 125%; letter-spacing: .1em; text-transform: uppercase; background: var(--bone); color: var(--ink); padding: 12px 16px; border-radius: 4px; text-decoration: none; }
+  .logo-demo { position: relative; width: 100%; max-width: 520px; aspect-ratio: 16/9; overflow: hidden; border-radius: 8px; }
+  .logo-demo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .logo-demo svg { position: absolute; left: 50%; top: 50%; translate: -50% -50%; width: 32%; fill: #fff; mix-blend-mode: difference; }
+  .wave { display: block; width: 100%; height: 70px; }
+  ul.rules { margin: 0; padding-left: 18px; color: #c9cbc2; }
+  ul.rules li { margin: 6px 0; }
+  .ok { color: var(--bone); font-weight: 700; }
+  .bp { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; }
+  .bp div { border-left: 2px solid var(--bone); padding: 4px 12px; font-size: 14px; color: #c9cbc2; }
+  .bp b { display: block; color: var(--paper); font: 400 20px/1.2 var(--display); }
+  footer { padding: 40px 0 60px; color: var(--ash); font-size: 13px; }
+  @media (prefers-reduced-motion: reduce) { .knock { background-image: none; background-color: var(--bone); } .tile { transition: none; } }
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <p class="label">julebuchmann.ch · Styleguide</p>
+    <h1>Styleguide</h1>
+    <p>Die Gestaltungsregeln der Website von Jule Buchmann: zwei Schriften, eine dunkle Palette mit Türkis, wenige klare Bausteine und eine Regel für Bewegung. Alle Beispiele auf dieser Seite sind echter Code mit denselben Werten wie die Website.</p>
+    <nav class="toc" aria-label="Inhalt">
+      <a href="#farben">Farben</a><a href="#schrift">Schrift</a><a href="#logo">Logo</a><a href="#bausteine">Bausteine</a>
+      <a href="#raster">Raster</a><a href="#bewegung">Bewegung</a><a href="#ton">Ton &amp; Sprache</a><a href="#zugang">Barrierefreiheit</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section id="farben">
+  <div class="wrap">
+    <p class="label">01</p>
+    <h2>Farben</h2>
+    <p class="intro">Fast schwarzes Nachtblau als Fläche, Türkis für Text und Akzente. Das Türkis steht für Wasser und Licht in vielen Projekten (Thunersee, Fluss, Segeln). Helle Flächen gibt es nur einmal: bei „Über mich“.</p>
+    <div class="grid g3">
+      <div class="sw"><div class="sw__c" style="background:#000011;color:#80d8d4">Aa</div><div class="sw__t"><b>Benthic Black</b>Hauptfläche<br><code>#000011</code> · <code>--blood</code></div></div>
+      <div class="sw"><div class="sw__c" style="background:#000008;color:#80d8d4;border-bottom:1px solid #121a24">Aa</div><div class="sw__t"><b>Ink</b>Showreel-Grund, Player<br><code>#000008</code> · <code>--ink</code></div></div>
+      <div class="sw"><div class="sw__c" style="background:#80d8d4;color:#000011">Aa</div><div class="sw__t"><b>Türkis</b>Text, Links, heller Bereich<br><code>#80d8d4</code> · <code>--bone</code></div></div>
+      <div class="sw"><div class="sw__c" style="background:#b3ebe8;color:#000011">Aa</div><div class="sw__t"><b>Helles Türkis</b>Hover, Fokus-Rahmen<br><code>#b3ebe8</code> · <code>--ember</code></div></div>
+      <div class="sw"><div class="sw__c" style="background:#5a8f8c;color:#000011">Aa</div><div class="sw__t"><b>Gedämpftes Türkis</b>Nebentext, Meta-Infos<br><code>#5a8f8c</code> · <code>--ash</code></div></div>
+      <div class="sw"><div class="sw__c" style="background:#121a24;color:#80d8d4">Aa</div><div class="sw__t"><b>Blaugrau</b>Linien, Hintergrundschrift<br><code>#121a24</code> · <code>--deco</code></div></div>
+      <div class="sw"><div class="sw__c" style="background:#e7e9df;color:#000011">Aa</div><div class="sw__t"><b>Papier</b>Fliesstext auf dunkel<br><code>#e7e9df</code> · <code>--paper</code></div></div>
+      <div class="sw"><div class="sw__c" style="background:#ffffff;color:#000011">Aa</div><div class="sw__t"><b>Weiss</b>nur Logo &amp; Navigation (kehrt Farben um)<br><code>#ffffff</code></div></div>
+    </div>
+    <div class="grid g3" style="margin-top:22px">
+      <div class="card"><h3>Kontrast Türkis / Benthic</h3><p><span class="ok">12.6 : 1</span>, erfüllt WCAG AAA</p></div>
+      <div class="card"><h3>Kontrast Papier / Benthic</h3><p><span class="ok">17.0 : 1</span>, erfüllt WCAG AAA</p></div>
+      <div class="card"><h3>Kontrast gedämpft / Benthic</h3><p><span class="ok">5.7 : 1</span>, erfüllt WCAG AA, darum nur für Nebentext</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="schrift">
+  <div class="wrap">
+    <p class="label">02</p>
+    <h2>Schrift</h2>
+    <p class="intro">Genau zwei Schriften, beide unter der SIL Open Font License und auf dem eigenen Server (keine Google-Anfragen). <b>Unbounded</b> ist breit und rund wie das Logo und spricht die grossen Sätze. <b>Archivo</b> ist sachlich und trägt alles Kleine. Grosse Sätze stehen in normaler Satzschreibung, Kleines immer in Grossbuchstaben und gesperrt.</p>
+    <div class="spec"><div class="spec__m"><b>Grosser Satz</b>Unbounded 400 · 25–74 px (fliessend) · Zeilenabstand 1.12 · −0.02 em</div><p class="t-big">Immer im Geschehen.</p></div>
+    <div class="spec"><div class="spec__m"><b>Video-Schrift</b>wie oben, im Text läuft das invertierte Showreel (animiertes WebP, <code>background-clip: text</code>)</div><p class="t-big knock">Was willst du erzählen?</p></div>
+    <div class="spec"><div class="spec__m"><b>Name / Titel</b>Unbounded 400 · 38–96 px · 1.04</div><p class="t-name" style="color:var(--paper)">Jule Buchmann</p></div>
+    <div class="spec"><div class="spec__m"><b>Verstreute Wörter</b>Unbounded 400 · 28–74 px · Türkis</div><p class="t-scatter">Kamera</p></div>
+    <div class="spec"><div class="spec__m"><b>Label</b>Archivo 800 · 11 px · Breite 125 % · Grossbuchstaben · +0.06 em</div><p class="label">Arbeiten — Bild anklicken für das ganze Video</p></div>
+    <div class="spec"><div class="spec__m"><b>Fliesstext</b>Archivo 400 · 15 px · Zeilenabstand 1.5 · max. 60 Zeichen breit</div><p class="t-body">Ich komme aus Bern und studiere Multimedia Production an der FHGR mit Schwerpunkt Dokumentarfilm. Mich interessieren Menschen, ihre Geschichten und die Details, die man auf den ersten Blick leicht übersieht.</p></div>
+    <div class="spec"><div class="spec__m"><b>Bildunterschrift</b>Archivo 800 · 10 px · Breite 125 % · Grossbuchstaben</div><p class="t-cap">Fjälla · Dokumentarfilm</p></div>
+  </div>
+</section>
+
+<section id="logo">
+  <div class="wrap">
+    <p class="label">03</p>
+    <h2>Logo</h2>
+    <p class="intro">Handgeschriebenes Monogramm „JB“. Es ist immer weiss mit dem Mischmodus <code>difference</code> und kehrt dadurch die Farben darunter um, wie ein Negativ. So bleibt es auf jedem Filmbild lesbar. Gross über dem Showreel, danach klein unten rechts; Name und Navigation verhalten sich gleich.</p>
+    <div class="grid g2">
+      <div class="logo-demo"><img src="img/oakley-still.webp" alt="Standbild aus dem Oakley-Spot als Hintergrund" loading="lazy">
+        <svg viewBox="0 0 94.5 80.31" aria-hidden="true"><path d="M6.84,80.3c-10.08.4-7.4-11.31-2.26-16.05,6.68-7.39,18.55-9.07,25.42-15.79C45.25,13.9,46.62,4.96,44.59,3.79c-.72-.42-1.63.21-5.93,2.68-6.16,3.54-8.05,4.4-10.45,4.79-1.48.24-4.75.57-5.05-.31-.5-1.5,7.96-5.6,13.77-7.86,6.62-2.58,10-3.95,11.67-2.49,3.17,2.77.32,10.95-3.57,21.81-5.45,15.21-10.72,22.55-7.89,25.73,2.82,3.17,11.51-.4,13.12,3.08.26.56.41,1.47-.01,2.01-1.02,1.3-4.34-.89-8.96-.21,0,0-1.47.22-3.64,1.12-9.3,3.85-19,25.69-30.8,26.17ZM5.1,76.26c2.73,1.79,8.89-2.65,12.24-6.32,3.38-3.7,6.96-9.97,5.49-11.36-2.5-2.38-20.27,8.82-18.95,15.64.05.24.27,1.42,1.22,2.04Z"/>
+<path d="M58.27,70.16c-1.26-.02-3.32-.33-4.95-1.84-9.28-8.6,10.54-45.54,22.24-49.03.53-.16,1.82-.53,2.35.06,2.34,2.57-13.9,19.18-11.55,21.86.42.48,1.51.61,4.23-.51C124.04,4.69,43.77.31,28.57,33.41c-4.54,11.07,11.21,17.29,6.89,18.25-9.28-1.59-11.83-11.57-8.4-20.17,15.71-38.8,108.12-28.05,46.48,11.27-.89,3.46,2.91,6.47,3.01,10.05.81,7.21-9.65,17.47-18.28,17.35ZM59.8,66.49c8.11-1.21,13.13-16.38,9.23-18.84-3.44-2.14-12.76,7.05-13.25,11.15-1.4,4.37.16,8.37,4.02,7.69Z"/></svg>
+      </div>
+      <div class="card"><h3>Regeln</h3>
+        <ul class="rules">
+          <li>Immer <code>fill: #fff</code> + <code>mix-blend-mode: difference</code>, nie eingefärbt.</li>
+          <li>Mindestabstand zum Rand: 16 px plus Safe Area (iPhone).</li>
+          <li>Favicon und Social-Bild (OG) zeigen dasselbe Monogramm.</li>
+          <li>Nicht verzerren, nicht drehen, kein Schatten.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="bausteine">
+  <div class="wrap">
+    <p class="label">04</p>
+    <h2>Bausteine</h2>
+    <p class="intro">Wenige, immer gleiche Elemente. Alles Klickbare reagiert gleich: Unterstreichen oder Umkehren der Farbe, nie ein neuer Farbton.</p>
+    <div class="grid g2">
+      <div><p class="label" style="margin-bottom:10px">Navigation + Sprachumschalter</p>
+        <div class="demo"><a class="navl" href="#bausteine">Arbeiten</a><a class="navl" href="#bausteine">Über mich</a><a class="navl" href="#bausteine">Kontakt</a><button class="lang" type="button">EN</button></div></div>
+      <div><p class="label" style="margin-bottom:10px">Projekt-Kachel (Hover: grösser, Titel erscheint)</p>
+        <div class="demo"><button class="tile" type="button"><img src="img/fjaella-thumb.webp" alt="" loading="lazy"><span>Fjälla · Dokumentarfilm</span></button></div></div>
+      <div><p class="label" style="margin-bottom:10px">Player-Knöpfe</p>
+        <div class="demo"><button class="pbtn" type="button">Link kopieren</button><button class="pbtn" type="button">Vollbild</button><button class="pbtn" type="button">← Zurück</button><span class="t-cap" style="opacity:.6">03 / 14</span><button class="pbtn" type="button">Weiter →</button></div></div>
+      <div><p class="label" style="margin-bottom:10px">Mail + Auswahlmenü</p>
+        <div class="demo" style="flex-direction:column;align-items:flex-start"><button class="mailbtn" type="button">jule.buchmann@bluewin.ch</button><div style="display:flex;gap:10px;flex-wrap:wrap"><button class="mitem" type="button">Adresse kopieren</button><a class="mitem" href="#bausteine">Mail schreiben</a></div></div></div>
+      <div><p class="label" style="margin-bottom:10px">Welle (Übergang zwischen Abschnitten)</p>
+        <div class="demo" style="padding:0;overflow:hidden;background:var(--bone)"><svg class="wave" viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0,100 L0,58 C70,40 150,38 230,56 C300,72 360,86 450,70 C540,54 590,30 680,36 C770,42 800,74 880,72 C935,70 970,52 1000,44 L1000,100 Z" fill="#000011"/></svg></div></div>
+      <div><p class="label" style="margin-bottom:10px">Sprunglink (nur mit Tastatur sichtbar)</p>
+        <div class="demo"><a class="skipd" href="#bausteine">Direkt zu den Arbeiten</a></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="raster">
+  <div class="wrap">
+    <p class="label">05</p>
+    <h2>Raster &amp; Abstände</h2>
+    <p class="intro">Mobile first. Ein linker Rand für alles, damit Name, Labels und Texte auf einer Linie stehen. Abstände wachsen fliessend mit der Bildschirmgrösse (<code>clamp()</code>) statt in Sprüngen.</p>
+    <div class="bp">
+      <div><b>16 px</b>Seitenrand (plus Safe Area beim iPhone)</div>
+      <div><b>+ 26 px</b>Einzug für Inhalte neben dem senkrechten Namen</div>
+      <div><b>1500 px</b>maximale Inhaltsbreite</div>
+      <div><b>≤ 700 px</b>Handy-Layout</div>
+      <div><b>≤ 900 px</b>kleineres Showreel (720p)</div>
+      <div><b>2 / 3 / 4</b>Spalten der Bildwolke (Handy / Tablet / Desktop)</div>
+    </div>
+  </div>
+</section>
+
+<section id="bewegung">
+  <div class="wrap">
+    <p class="label">06</p>
+    <h2>Bewegung</h2>
+    <p class="intro">Bewegung erzählt, wie beim Film: Die Seite fühlt sich an wie Kamerafahrten. Dafür gilt eine einzige Regel.</p>
+    <div class="grid g2">
+      <div class="card"><h3>Regel</h3><p style="font:400 22px/1.25 var(--display);color:var(--paper);margin:6px 0 10px">Bilder schweben, Text steht.</p><p>Projektbilder und Making-of-Fotos bewegen sich mit Parallax. Texte bewegen sich nie mit, sie leuchten höchstens auf oder blenden ein.</p></div>
+      <div class="card"><h3>Details</h3>
+        <ul class="rules">
+          <li>Ein einziger <code>requestAnimationFrame</code>-Loop für alle Effekte.</li>
+          <li>Kurve: <code>cubic-bezier(.2,.7,.2,1)</code>, Dauer 0.3–0.45 s.</li>
+          <li>Grosse Sätze: Wort für Wort aufleuchten beim Scrollen.</li>
+          <li>Porträt: wird scharf gezogen wie ein Kamera-Fokus.</li>
+          <li><code>prefers-reduced-motion</code> schaltet alle Animationen ab.</li>
+        </ul></div>
+    </div>
+  </div>
+</section>
+
+<section id="ton">
+  <div class="wrap">
+    <p class="label">07</p>
+    <h2>Ton &amp; Sprache</h2>
+    <div class="grid g2">
+      <div class="card"><h3>Ton</h3><ul class="rules"><li>Du-Form, kurz, persönlich.</li><li>Ein Gedanke pro Satz.</li><li>„Projekt“ statt „Video“, wenn etwas noch in Arbeit ist.</li></ul></div>
+      <div class="card"><h3>Zweisprachig</h3><ul class="rules"><li>Deutsch (Schweiz) als Standard, Englisch per Knopf oder <code>?lang=en</code>.</li><li>Projekttitel bleiben gleich, Art, Rolle und Beschreibung werden übersetzt.</li><li>Schweizer Schreibweise: „ss“ statt „ß“.</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section id="zugang">
+  <div class="wrap">
+    <p class="label">08</p>
+    <h2>Barrierefreiheit</h2>
+    <div class="grid g3">
+      <div class="card"><h3>Kontrast</h3><p>Alle Texte mindestens WCAG AA, Haupttext AAA.</p></div>
+      <div class="card"><h3>Tastatur</h3><p>Alles per Tab erreichbar, sichtbarer Fokus-Rahmen in hellem Türkis, Sprunglink zu den Arbeiten, Easter Eggs mit Enter.</p></div>
+      <div class="card"><h3>Screenreader</h3><p>Bildbeschreibungen und Knopf-Beschriftungen in beiden Sprachen, Sprache der Seite wird mitgeschaltet.</p></div>
+      <div class="card"><h3>Bewegung</h3><p>Mit „Bewegung reduzieren“ im System stehen alle Effekte still.</p></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap">© 2026 Jule Buchmann · <a href="./">Zur Website</a></div></footer>
+</body>
+</html>

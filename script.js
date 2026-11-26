@@ -76,7 +76,7 @@ const videoUrl = (path) => VIDEO_BASE + path.replace(/^video\//, "");
     if (lb) {
       lb.textContent = en ? "DE" : "EN";
       lb.lang = en ? "de" : "en";
-      lb.setAttribute("aria-label", en ? "Auf Deutsch wechseln" : "Switch to English");
+      lb.setAttribute("aria-label", en ? "DE – Auf Deutsch wechseln" : "EN – Switch to English");
     }
     document.dispatchEvent(new Event("langchange"));
   };
@@ -220,7 +220,7 @@ const videoUrl = (path) => VIDEO_BASE + path.replace(/^video\//, "");
         const o = op.toFixed(2);
         if (t.o !== o) { t.o = o; t.el.style.opacity = o; }
         const vis = (y > col.H + 10 || op <= 0) ? "hidden" : "";
-        if (t.vis !== vis) { t.vis = vis; t.el.style.visibility = vis; }
+        t.vis = vis;   // nicht per visibility verstecken: so bleiben alle Bilder per Tab-Taste erreichbar
         const pe = op > 0.15 ? "" : "none";
         if (t.pe !== pe) { t.pe = pe; t.el.style.pointerEvents = pe; }
       });
@@ -228,10 +228,24 @@ const videoUrl = (path) => VIDEO_BASE + path.replace(/^video\//, "");
   };
   buildField();
   placeTiles(0);
+  // Tab-Reihenfolge = Reihenfolge der Projekte (nicht Spalte für Spalte)
+  const sortTiles = () => [...field.querySelectorAll(".tile")].sort((a, b) => a.dataset.i - b.dataset.i).forEach((el) => field.appendChild(el));
+  sortTiles();
+  // Tastatur: fokussiertes Bild ins Sichtfeld scrollen (die Bilder wandern ja mit dem Scrollen)
+  field.addEventListener("focusin", (e) => {
+    const el = e.target.closest(".tile"); if (!el) return;
+    for (const col of columns) for (const t of col.items) {
+      if (t.el !== el) continue;
+      const wp = clamp((t.y0 - col.H * 0.3) / (TRAVEL * col.H * col.speed), 0, 1);
+      const sec = $(".work");
+      const top = sec.getBoundingClientRect().top + scrollY + wp * (sec.offsetHeight - innerHeight);
+      scrollTo({ top, behavior: "auto" });
+    }
+  });
   let lastW = innerWidth;
   addEventListener("resize", () => {
     if (Math.abs(innerWidth - lastW) < 40) return;   // Handy-Adressleiste ignorieren
-    lastW = innerWidth; buildField(); placeTiles(stickyProgress($(".work")));
+    lastW = innerWidth; buildField(); sortTiles(); placeTiles(stickyProgress($(".work")));
   });
 
   /* ---------- Video-Player ---------- */
@@ -267,6 +281,7 @@ const videoUrl = (path) => VIDEO_BASE + path.replace(/^video\//, "");
     if (player.open) fillPlayerText();
   });
 
+  let afterOpen = () => {};   // wird unten gesetzt: Adresse ?projekt=… nachführen
   function openProject(i) {
     current = (i + PROJECTS.length) % PROJECTS.length;
     const p = PROJECTS[current];
@@ -274,6 +289,7 @@ const videoUrl = (path) => VIDEO_BASE + path.replace(/^video\//, "");
     plLoading.hidden = false; $("#plMsg").hidden = true; plVideo.controls = true; $("#plFull").hidden = false;
     plVideo.src = videoUrl(p.video);
     fillPlayerText();
+    afterOpen();
     $("#plCount").textContent = `${String(current + 1).padStart(2, "0")} / ${String(PROJECTS.length).padStart(2, "0")}`;
     if (!player.open) { if (typeof player.showModal === "function") player.showModal(); else player.setAttribute("open", ""); plVideo.focus({ preventScroll: true }); }
     const pr = plVideo.play(); if (pr && pr.catch) pr.catch(() => {});
@@ -301,8 +317,9 @@ const videoUrl = (path) => VIDEO_BASE + path.replace(/^video\//, "");
     const pr = reelVideo.play();
     if (pr && pr.catch) pr.catch(() => useFallback());
   };
-  // Sicherheitsnetz: läuft das Video nach 2.5 s noch nicht wirklich, Bild zeigen (Video übernimmt, sobald es läuft)
-  setTimeout(() => { if (reelVideo.paused || reelVideo.currentTime < 0.2) useFallback(); }, 2500);
+  // Sicherheitsnetz: ist das Video nach 2.5 s immer noch pausiert (= blockiert), Bild zeigen.
+  // Lädt es nur langsam, ist es nicht pausiert: dann kein Ersatzbild, damit langsame Netze nicht doppelt laden.
+  setTimeout(() => { if (reelVideo.paused) useFallback(); }, 2500);
   reelVideo.addEventListener("loadeddata", () => { reel.classList.add("is-ready"); tryPlay(); });
   reelVideo.addEventListener("canplay", tryPlay, { once: true });
   reelVideo.addEventListener("timeupdate", () => {   // erst wenn das Video wirklich weiterläuft, Bild ausblenden
@@ -323,7 +340,12 @@ const videoUrl = (path) => VIDEO_BASE + path.replace(/^video\//, "");
   (() => {
     const card = $("#greenCard"); if (!card) return;
     const srcs = ["img/making-greenscreen.webp", "img/egg-greenscreen-strand.webp", "img/egg-greenscreen-berge.webp", "img/egg-greenscreen-schnee.webp"];
-    srcs.slice(1).forEach((u) => { const i = new Image(); i.src = u; });   // vorladen, damit es ohne Flackern wechselt
+    // erst vorladen, wenn das Foto in die Nähe kommt (spart Daten beim ersten Laden), dann wechselt es ohne Flackern
+    const preload = () => srcs.slice(1).forEach((u) => { const i = new Image(); i.src = u; });
+    if ("IntersectionObserver" in window) {
+      const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { preload(); io.disconnect(); } }, { rootMargin: "600px" });
+      io.observe(card);
+    } else preload();
     let k = 0;
     card.addEventListener("click", () => {
       k = (k + 1) % srcs.length;
@@ -337,9 +359,14 @@ const videoUrl = (path) => VIDEO_BASE + path.replace(/^video\//, "");
      ist ein eigener Schritt im Verlauf. "Zurück" bringt genau an die vorherige Stelle
      bzw. schliesst den Player statt die Seite zu verlassen.                         */
   if ("scrollRestoration" in history) history.scrollRestoration = "manual";
-  const cleanUrl = location.pathname + location.search;
-  if (location.hash) history.replaceState(history.state, "", cleanUrl);
-  const remember = () => history.replaceState({ ...(history.state || {}), y: scrollY }, "", cleanUrl);
+  // Adresse ohne #… und ohne ?projekt=… (Seite selbst)
+  const cleanUrl = () => { const u = new URL(location.href); u.hash = ""; u.searchParams.delete("projekt"); return u.pathname + u.search; };
+  // eigene Adresse pro Projekt, z. B. julebuchmann.ch/?projekt=oakley (zum Teilen)
+  const slugOf = (p) => p.slug || p.title.toLowerCase().replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue")
+    .normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  const projUrl = (i) => { const u = new URL(cleanUrl(), location.href); u.searchParams.set("projekt", slugOf(PROJECTS[i])); return u.pathname + u.search; };
+  if (location.hash) history.replaceState(history.state, "", cleanUrl());
+  const remember = () => history.replaceState({ ...(history.state || {}), y: scrollY }, "", cleanUrl());
   const targetY = (sel) => {
     if (sel === "#top") return 0;
     const el = document.querySelector(sel); if (!el) return null;
@@ -349,17 +376,18 @@ const videoUrl = (path) => VIDEO_BASE + path.replace(/^video\//, "");
     const y = targetY(a.getAttribute("href")); if (y == null) return;
     e.preventDefault();
     remember();
-    history.pushState({ y }, "", cleanUrl);
+    history.pushState({ y }, "", cleanUrl());
     scrollTo({ top: y, behavior: "smooth" });
   }));
   let playerInHistory = false;
   addEventListener("popstate", (e) => {
     if (player.open) { playerInHistory = false; closePlayer(); return; }
+    if (e.state && e.state.player && typeof e.state.i === "number") { playerInHistory = true; openProject(e.state.i); return; }
     const y = e.state && typeof e.state.y === "number" ? e.state.y : 0;
     scrollTo({ top: y, behavior: "smooth" });
   });
   const openFromPage = (i) => {   // Player öffnen = ein Schritt im Verlauf
-    if (!player.open && !playerInHistory) { remember(); history.pushState({ player: true, y: scrollY }, "", cleanUrl); playerInHistory = true; }
+    if (!player.open && !playerInHistory) { remember(); history.pushState({ player: true, i, y: scrollY }, "", projUrl(i)); playerInHistory = true; }
     openProject(i);
   };
   const closeFromPage = () => { if (playerInHistory) history.back(); else closePlayer(); };
@@ -378,6 +406,34 @@ const videoUrl = (path) => VIDEO_BASE + path.replace(/^video\//, "");
   $("#plClose").addEventListener("click", closeFromPage);
   $("#plPrev").addEventListener("click", () => openProject(current - 1));
   $("#plNext").addEventListener("click", () => openProject(current + 1));
+  afterOpen = () => {
+    if (playerInHistory) history.replaceState({ ...(history.state || {}), player: true, i: current }, "", projUrl(current));
+  };
+  // Link zum offenen Projekt teilen (Handy: Teilen-Menü, sonst in die Zwischenablage)
+  const shareBtn = $("#plShare");
+  if (shareBtn) shareBtn.addEventListener("click", async () => {
+    const url = new URL(projUrl(current), location.href).href;
+    const label = $(".sh-d", shareBtn);
+    if (navigator.share && matchMedia("(pointer: coarse)").matches) {
+      try { await navigator.share({ title: PROJECTS[current].title + " – Jule Buchmann", url }); } catch (_) {}
+      return;
+    }
+    let ok = false;
+    try { await navigator.clipboard.writeText(url); ok = true; } catch (_) {}
+    label.textContent = ok ? t("Kopiert", "Copied") : url;
+    setTimeout(() => { label.textContent = t("Link kopieren", "Copy link"); }, 1600);
+  });
+  // Projekt direkt öffnen, wenn die Seite mit ?projekt=… aufgerufen wird
+  (() => {
+    const want = new URLSearchParams(location.search).get("projekt");
+    if (!want) return;
+    const i = PROJECTS.findIndex((p) => slugOf(p) === want);
+    if (i < 0) { history.replaceState(null, "", cleanUrl()); return; }
+    history.replaceState({ y: 0 }, "", cleanUrl());
+    history.pushState({ player: true, i, y: 0 }, "", projUrl(i));
+    playerInHistory = true;
+    openProject(i);
+  })();
   player.addEventListener("cancel", (e) => { e.preventDefault(); closeFromPage(); });
   addEventListener("keydown", (e) => {
     if (!player.open) return;
@@ -756,7 +812,13 @@ const videoUrl = (path) => VIDEO_BASE + path.replace(/^video\//, "");
   });
 })();
 
+/* Sprunglink: Fokus direkt aufs erste Projektbild */
+(() => {
+  const skip = document.querySelector(".skip");
+  if (skip) skip.addEventListener("click", () => setTimeout(() => { const t = document.querySelector(".tile"); if (t) t.focus(); }, 50));
+})();
+
 /* Easter Eggs auch per Tastatur (Enter / Leertaste) */
-document.querySelectorAll(".fx[role=button]").forEach((el) => el.addEventListener("keydown", (e) => {
+document.querySelectorAll(".fx[role=button], #greenCard").forEach((el) => el.addEventListener("keydown", (e) => {
   if (e.key === "Enter" || e.key === " ") { e.preventDefault(); el.click(); }
 }));
