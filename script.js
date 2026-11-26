@@ -68,6 +68,8 @@ const videoUrl = (path) => VIDEO_BASE + path.replace(/^video\//, "");
     });
     swapAttr("[data-en-aria]", "Aria", "aria-label");
     swapAttr("[data-en-alt]", "Alt", "alt");
+    const canon = document.querySelector('link[rel="canonical"]');   // englische Version ist eine eigene Adresse für Google
+    if (canon) canon.href = en ? "https://julebuchmann.ch/?lang=en" : "https://julebuchmann.ch/";
     const md = document.querySelector('meta[name="description"]');
     if (md) md.content = META[LANG];
     const lb = $("#langBtn");
