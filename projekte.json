@@ -1,0 +1,267 @@
+{
+  "hinweis": "Wird mit admin/ bearbeitet. Reihenfolge = Reihenfolge auf der Website.",
+  "projekte": [
+    {
+      "title": "Fjälla",
+      "de": {
+        "type": "Dokumentarfilm",
+        "role": "Regie, Kamera, Schnitt",
+        "desc": "Ein Dokumentarfilm über Freundschaft und das Leben für die Musik."
+      },
+      "en": {
+        "type": "Documentary",
+        "role": "Director, camera, editing",
+        "desc": "A documentary about friendship and a life devoted to music."
+      },
+      "img": "img/fjaella-still.webp",
+      "thumb": "img/fjaella-thumb.webp",
+      "video": "video/fjaella.mp4",
+      "real": true,
+      "tile": {
+        "wide": true
+      }
+    },
+    {
+      "title": "Jonny Breaux",
+      "de": {
+        "type": "Livesession",
+        "role": "Kamera",
+        "desc": "One-Shot-Livesession mit drei Songs von Jonny Breaux, ohne Schnitt am Stück gedreht."
+      },
+      "en": {
+        "type": "Live session",
+        "role": "Camera",
+        "desc": "One-shot live session with three songs by Jonny Breaux, filmed in a single take."
+      },
+      "img": "img/jonny-breaux-still.webp",
+      "thumb": "img/jonny-breaux-thumb.webp",
+      "video": "video/jonny-breaux.mp4",
+      "real": true
+    },
+    {
+      "title": "Brennpunkt Welschdörfli",
+      "de": {
+        "type": "Reportage",
+        "role": "Regie, Schnitt",
+        "desc": "Reportage über das legendäre Churer Welschdörfli."
+      },
+      "en": {
+        "type": "Report",
+        "role": "Director, editing",
+        "desc": "A report on Chur’s legendary Welschdörfli."
+      },
+      "img": "img/welschdoerfli-still.webp",
+      "thumb": "img/welschdoerfli-thumb.webp",
+      "video": "video/welschdoerfli.mp4",
+      "real": true
+    },
+    {
+      "title": "We Should Get Married",
+      "de": {
+        "type": "Musikvideo",
+        "role": "Kamera, Color Grading",
+        "desc": "Musikvideo für Jonny Breaux zum Song „We Should Get Married“."
+      },
+      "en": {
+        "type": "Music video",
+        "role": "Camera, colour grading",
+        "desc": "Music video for Jonny Breaux’s song “We Should Get Married”."
+      },
+      "img": "img/photobooth-still.webp",
+      "thumb": "img/photobooth-thumb.webp",
+      "video": "video/photobooth.mp4",
+      "real": true
+    },
+    {
+      "title": "Necessaire",
+      "de": {
+        "type": "Forschungsprojekt",
+        "role": "Schnitt, Color Grading",
+        "desc": "Ein Video zu einem Necessaire für das Rätische Museum in Chur."
+      },
+      "en": {
+        "type": "Research project",
+        "role": "Editing, colour grading",
+        "desc": "A video about a toiletry bag for the Rhaetian Museum in Chur."
+      },
+      "img": "img/necessaire-still.webp",
+      "thumb": "img/necessaire-thumb.webp",
+      "video": "video/necessaire.mp4",
+      "real": true,
+      "tile": {
+        "wide": true,
+        "size": 0.62,
+        "pair": "Queer durch Berlin"
+      }
+    },
+    {
+      "title": "Queer durch Berlin",
+      "de": {
+        "type": "Dokumentarfilm",
+        "role": "Regie",
+        "desc": "Ein Dokumentarfilm über queeres Leben in Berlin."
+      },
+      "en": {
+        "type": "Documentary",
+        "role": "Director",
+        "desc": "A documentary about queer life in Berlin."
+      },
+      "img": "img/queer-berlin-still.webp",
+      "thumb": "img/queer-berlin-thumb.webp",
+      "video": "video/queer-berlin.mp4",
+      "real": true,
+      "tile": {
+        "tall": true,
+        "size": 1
+      }
+    },
+    {
+      "title": "Oakley",
+      "de": {
+        "type": "Werbespot (Spec)",
+        "role": "Regie, Kamera, Schnitt",
+        "desc": "Spec-Werbespot für Oakley, entstanden als Studienprojekt an der FHGR."
+      },
+      "en": {
+        "type": "Commercial (spec)",
+        "role": "Director, camera, editing",
+        "desc": "Spec commercial for Oakley, made as a student project at FHGR."
+      },
+      "img": "img/oakley-still.webp",
+      "thumb": "img/oakley-thumb.webp",
+      "video": "video/oakley.mp4",
+      "real": true
+    },
+    {
+      "title": "Segelschule Thunersee",
+      "de": {
+        "type": "Lehrvideo-Reihe",
+        "role": "Alles selbst, inkl. Drohne",
+        "desc": "Videoreihe für die Segelschule Thunersee: Infovideos, wie man Motorboot fährt. Hier: rückwärts anlegen."
+      },
+      "en": {
+        "type": "Instructional series",
+        "role": "Everything, incl. drone",
+        "desc": "Video series for the Thunersee sailing school on how to drive a motorboat. Here: reversing into a berth."
+      },
+      "img": "img/segelschule-still.webp",
+      "thumb": "img/segelschule-thumb.webp",
+      "video": "video/rueckwaerts-anlegen.mp4",
+      "real": true,
+      "tile": {
+        "tall": true,
+        "size": 1
+      }
+    },
+    {
+      "title": "BERN131",
+      "de": {
+        "type": "Imagefilm",
+        "role": "Kamera",
+        "desc": "Für Losinger Marazzi. Ein Blick auf den Bau von BERN131."
+      },
+      "en": {
+        "type": "Corporate film",
+        "role": "Camera",
+        "desc": "For Losinger Marazzi. A look at the construction of BERN131."
+      },
+      "img": "img/bern131-still.webp",
+      "thumb": "img/bern131-thumb.webp",
+      "video": "video/bern131.mp4",
+      "real": true
+    },
+    {
+      "title": "Hochwasser",
+      "de": {
+        "type": "Infovideo",
+        "role": "Alles selbst",
+        "desc": "Video für ein Forschungsprojekt der Universität Bern über Hochwassergefahr."
+      },
+      "en": {
+        "type": "Explainer",
+        "role": "Everything",
+        "desc": "Video for a University of Bern research project on flood risk."
+      },
+      "img": "img/hochwasser-still.webp",
+      "thumb": "img/hochwasser-thumb.webp",
+      "video": "video/hochwasser.mp4",
+      "real": true
+    },
+    {
+      "title": "Patschifig",
+      "de": {
+        "type": "3D-Intro (fiktiv)",
+        "role": "Alles selbst, in Blender",
+        "desc": "Fiktives Intro für ein Format bei RTR. Komplett selbst in Blender gebaut, beleuchtet, animiert und gerendert."
+      },
+      "en": {
+        "type": "3D intro (fictional)",
+        "role": "Everything, in Blender",
+        "desc": "Fictional intro for an RTR programme. Built, lit, animated and rendered entirely in Blender."
+      },
+      "img": "img/patschifig-still.webp",
+      "thumb": "img/patschifig-thumb.webp",
+      "video": "video/patschifig.mp4",
+      "real": true
+    },
+    {
+      "title": "Cheer me on",
+      "de": {
+        "type": "Porträt",
+        "role": "Kamera",
+        "desc": "Porträt von Shakira, Cheerleaderin bei den Calanda Broncos."
+      },
+      "en": {
+        "type": "Portrait",
+        "role": "Camera",
+        "desc": "Portrait of Shakira, cheerleader with the Calanda Broncos."
+      },
+      "img": "img/cheer-me-on-still.webp",
+      "thumb": "img/cheer-me-on-thumb.webp",
+      "video": "video/cheer-me-on.mp4",
+      "real": true,
+      "tile": {
+        "wide": true,
+        "size": 0.6
+      }
+    },
+    {
+      "title": "Leben mit dem Wind",
+      "de": {
+        "type": "Reportage",
+        "role": "Alles selbst",
+        "desc": "Kurz-Doku mit Interviews der Segler:innen Ikke Huber und Maja Siegenthaler."
+      },
+      "en": {
+        "type": "Report",
+        "role": "Everything",
+        "desc": "Short documentary with interviews of the sailors Ikke Huber and Maja Siegenthaler."
+      },
+      "img": "img/leben-mit-dem-wind-still.webp",
+      "thumb": "img/leben-mit-dem-wind-thumb.webp",
+      "video": "video/leben-mit-dem-wind.mp4",
+      "real": true,
+      "tile": {
+        "wide": true,
+        "size": 0.6
+      }
+    },
+    {
+      "title": "Nacht der Forschung",
+      "de": {
+        "type": "Eventfilm",
+        "role": "Alles selbst",
+        "desc": "Nacht der Forschung 2025 an der Universität Bern: Das Mobiliar Lab für Naturrisiken zeigt mit einem Lego-Modell, wie Hochwasser entsteht."
+      },
+      "en": {
+        "type": "Event film",
+        "role": "Everything",
+        "desc": "Night of Research 2025 at the University of Bern: the Mobiliar Lab for Natural Risks uses a Lego model to show how floods happen."
+      },
+      "img": "img/nachtderforschung-still.webp",
+      "thumb": "img/nachtderforschung-thumb.webp",
+      "video": "video/nachtderforschung.mp4",
+      "real": true
+    }
+  ]
+}

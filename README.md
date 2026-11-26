@@ -8,6 +8,8 @@ Keine Cookies, kein Tracking, Schriften lokal eingebettet.
 
 ## Aufbau der Seite
 
+Sprache: Umschalter **EN/DE** oben rechts; Texte im HTML als `data-en`, Projekte in `projekte.json`. Parallax-Regel: Bilder schweben, Text steht.
+
 1. **Showreel** im Vollbild, stumm, mit Logo, das die Farben darunter umkehrt
 2. **Vorstellung** – grosse Sätze, in deren Schrift das invertierte Showreel läuft
 3. **Making-of** – drei Fotos, verteilte Wörter (Kamera, Regie, Doku …), Greenscreen-Easter-Egg
@@ -22,7 +24,9 @@ Keine Cookies, kein Tracking, Schriften lokal eingebettet.
 | --- | --- |
 | `index.html` | Aufbau aller Abschnitte, Logo als Inline-SVG, Player als `<dialog>` |
 | `style.css` | Gestaltung und Responsive Layout; Schriften Unbounded und Archivo als Base64 eingebettet |
-| `script.js` | Projektliste `PROJECTS`, Scroll-Animationen (ein `requestAnimationFrame`-Loop), Bildwolke, Player, Easter Egg |
+| `projekte.json` | Alle Projekte mit Texten auf Deutsch und Englisch (wird mit `admin/` bearbeitet) |
+| `admin/` | Mini-CMS: Editor für die Projekte, passwortgeschützt |
+| `script.js` | Sprache DE/EN, lädt `projekte.json`, Scroll-Animationen (ein `requestAnimationFrame`-Loop), Bildwolke, Player, Easter Egg |
 | `img/` | Vorschau- und Standbilder (`*-thumb.webp`, `*-still.webp`), Making-of, Porträt, Greenscreen-Varianten, `schrift-loop.webp` (animierte Textur für die Video-Schrift) |
 | `.htaccess` | Server-Einstellungen: Dateitypen (wichtig für WebP auf dem iPhone), Komprimierung, Caching |
 | `favicon.svg`, `favicon-32.png`, `apple-touch-icon.png` | Icons |
@@ -49,27 +53,21 @@ const VIDEO_BASE = "https://pub-ef171a0094e444728aa668ad2a0d800e.r2.dev/";
 Zum lokalen Testen mit eigenen Videos im Ordner `video/` auf `"video/"` setzen. Für eine eigene Adresse (z. B. `videos.julebuchmann.ch`) nur diese Zeile ändern.
 Das Showreel ist in `index.html` direkt verlinkt: `showreel-stumm.mp4` (1080p) und `showreel-mobil.mp4` (720p, für Bildschirme bis 900 px).
 
-## Neues Projekt hinzufügen
+## Projekte bearbeiten (Mini-CMS)
 
-1. Bilder als WebP in `img/` speichern: `projekt-thumb.webp` (ca. 1280 px breit) und `projekt-still.webp` (ca. 1920 px).
-2. Video fürs Web exportieren (H.264, 1080p, VBR 1 Durchgang, Ziel 4–6 Mbit/s) und in den Cloudflare-Bucket hochladen, z. B. `projekt.mp4`.
-3. In `script.js` in `PROJECTS` einen bestehenden Eintrag kopieren und anpassen:
+Die Projekte stehen nicht im Code, sondern in `projekte.json` (Deutsch und Englisch). Bearbeitet werden sie im Editor unter **julebuchmann.ch/admin/**:
 
-   ```js
-   { title: "Titel", type: "Dokumentarfilm", role: "Regie, Kamera", img: "img/projekt-still.webp",
-     thumb: "img/projekt-thumb.webp", video: "video/projekt.mp4", real: true,
-     tile: { wide: true, size: 0.6 },
-     desc: "Ein bis zwei Sätze zum Projekt." },
-   ```
+1. Projekt auswählen oder „+ Neues Projekt“, Texte auf Deutsch und Englisch ausfüllen.
+2. Standbild in das Feld ziehen: Der Editor verkleinert es im Browser und lädt `<name>-still.webp` (1920 px) und `<name>-thumb.webp` (1280 px) herunter.
+3. Video fürs Web exportieren (H.264, 1080p, 4–6 Mbit/s) und in den Cloudflare-Bucket hochladen; den Dateinamen im Feld „Video“ eintragen.
+4. „projekte.json speichern“ → per Web FTP `projekte.json` in den Hauptordner und die Bilder nach `img/` hochladen.
 
-   `tile`: `{ wide: true }` = Querformat, `{ tall: true, size: 1 }` = grosses Hochformat, `size` 0–1, `align: "left"`/`"right"`, `pair: "<Titel>"` = auf gleicher Höhe wie ein anderes Projekt.
-   Der Pfad `video/…` wird automatisch auf die Cloudflare-Adresse umgeschrieben.
-4. `script.js` und die neuen Bilder per Web FTP hochladen.
+Reihenfolge per Pfeilen ändern; Kachel-Format (normal, quer, hoch), Grösse und Ausrichtung sind einstellbar. Ungespeicherte Änderungen bleiben als Entwurf im Browser.
+Der Editor speichert nichts direkt auf dem Server (kein PHP, keine Datenbank). Der Ordner `admin/` ist im Infomaniak-Manager unter **Sicherheit → Ordnerschutz** mit Passwort geschützt und in `robots.txt` für Suchmaschinen gesperrt.
 
 ## Lokal ansehen
 
-`index.html` direkt im Browser öffnen reicht (Schriften sind eingebettet, Videos kommen von Cloudflare).
-Für saubere Tests besser einen kleinen Server starten:
+Weil die Projekte aus `projekte.json` geladen werden, braucht es einen kleinen lokalen Server (Doppelklick auf `index.html` zeigt keine Projekte):
 
 ```bash
 python3 -m http.server 8000

@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Projekte bearbeiten – Jule Buchmann</title>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<style>
+  :root {
+    --ink: #000011; --panel: #0b0f1c; --line: #1f2a38; --bone: #80d8d4; --ember: #b3ebe8;
+    --ash: #5a8f8c; --paper: #e7e9df; --warn: #f2b84b; --bad: #ff7a7a;
+    --sans: "Archivo", "Helvetica Neue", Arial, system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--ink); color: var(--paper); font: 15px/1.45 var(--sans); }
+  a { color: var(--bone); }
+  button, input, textarea, select { font: inherit; color: inherit; }
+  .top {
+    position: sticky; top: 0; z-index: 5; display: flex; gap: 12px; align-items: center; flex-wrap: wrap;
+    padding: 14px max(16px, env(safe-area-inset-left)); background: rgba(0,0,17,.92); backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+  }
+  .top h1 { font-size: 15px; letter-spacing: .08em; text-transform: uppercase; margin: 0 auto 0 0; color: var(--bone); }
+  .status { font-size: 13px; color: var(--ash); }
+  .status.dirty { color: var(--warn); }
+  .btn {
+    border: 1px solid var(--bone); background: none; color: var(--bone); border-radius: 6px;
+    padding: 8px 14px; cursor: pointer; font-weight: 700; font-size: 13px; letter-spacing: .04em;
+  }
+  .btn:hover, .btn:focus-visible { background: var(--bone); color: var(--ink); outline: none; }
+  .btn--main { background: var(--bone); color: var(--ink); }
+  .btn--main:hover { background: var(--ember); }
+  .btn--small { padding: 4px 9px; font-size: 12px; }
+  .btn--bad { border-color: var(--bad); color: var(--bad); }
+  .btn--bad:hover { background: var(--bad); color: var(--ink); }
+  .wrap { display: grid; grid-template-columns: minmax(260px, 340px) 1fr; gap: 0; min-height: calc(100vh - 60px); }
+  @media (max-width: 860px) { .wrap { grid-template-columns: 1fr; } }
+  .list { border-right: 1px solid var(--line); padding: 16px; }
+  @media (max-width: 860px) { .list { border-right: 0; border-bottom: 1px solid var(--line); } }
+  .list ol { list-style: none; margin: 0 0 14px; padding: 0; display: grid; gap: 6px; }
+  .item {
+    display: grid; grid-template-columns: 64px 1fr auto; gap: 10px; align-items: center;
+    padding: 6px; border: 1px solid transparent; border-radius: 8px; cursor: pointer; background: var(--panel);
+  }
+  .item:hover { border-color: var(--line); }
+  .item.is-active { border-color: var(--bone); }
+  .item img { width: 64px; height: 40px; object-fit: cover; border-radius: 4px; background: #222; display: block; }
+  .item b { display: block; font-size: 14px; }
+  .item small { color: var(--ash); font-size: 12px; }
+  .item .arrows { display: flex; flex-direction: column; gap: 2px; }
+  .item .arrows button { border: 0; background: none; color: var(--ash); cursor: pointer; padding: 0 4px; font-size: 12px; line-height: 1.2; }
+  .item .arrows button:hover { color: var(--bone); }
+  .edit { padding: 20px clamp(16px, 3vw, 40px) 80px; max-width: 1100px; }
+  .edit h2 { margin: 0 0 18px; font-size: 22px; }
+  fieldset { border: 1px solid var(--line); border-radius: 10px; padding: 16px; margin: 0 0 18px; }
+  legend { padding: 0 6px; color: var(--bone); font-weight: 700; font-size: 13px; letter-spacing: .06em; text-transform: uppercase; }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media (max-width: 640px) { .row { grid-template-columns: 1fr; } }
+  label { display: block; font-size: 13px; color: var(--ash); margin: 0 0 12px; }
+  label > span { display: block; margin-bottom: 4px; }
+  input[type=text], textarea, select {
+    width: 100%; padding: 9px 10px; border-radius: 6px; border: 1px solid var(--line); background: var(--panel); color: var(--paper);
+  }
+  input[type=range], input[type=checkbox] { accent-color: var(--bone); }
+  input[type=text]:focus, textarea:focus, select:focus { outline: none; border-color: var(--bone); }
+  textarea { min-height: 84px; resize: vertical; }
+  .flag { display: inline-flex; gap: 6px; align-items: center; font-size: 11px; font-weight: 700; letter-spacing: .08em; color: var(--bone); }
+  .hint { font-size: 12px; color: var(--ash); margin: -4px 0 12px; }
+  .drop {
+    border: 2px dashed var(--line); border-radius: 10px; padding: 18px; text-align: center; cursor: pointer;
+    color: var(--ash); transition: border-color .2s, background .2s;
+  }
+  .drop.is-over { border-color: var(--bone); background: rgba(128,216,212,.06); }
+  .drop strong { color: var(--paper); }
+  .imgs { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 12px; max-width: 560px; }
+  .imgs figure { margin: 0; }
+  .imgs img { width: 100%; aspect-ratio: 16/10; object-fit: cover; border-radius: 6px; background: #1a1a22; display: block; }
+  .imgs figcaption { font-size: 12px; color: var(--ash); margin-top: 4px; word-break: break-all; }
+  .check { display: flex; gap: 8px; align-items: center; color: var(--paper); font-size: 14px; }
+  .preview { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: start; }
+  @media (max-width: 640px) { .preview { grid-template-columns: 1fr; } }
+  .tilepv { position: relative; max-width: 320px; }
+  .tilepv img { width: 100%; display: block; object-fit: cover; }
+  .tilepv span { display: block; margin-top: 6px; font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--bone); }
+  .playerpv { background: #000; padding: 14px; border-radius: 8px; }
+  .playerpv p { margin: 0; }
+  .playerpv .meta { font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--ash); }
+  .playerpv h3 { margin: 8px 0 4px; font-size: 20px; color: var(--bone); }
+  .help { background: var(--panel); border-radius: 10px; padding: 14px 18px; font-size: 14px; }
+  .list .help ol { list-style: decimal; display: block; margin: 6px 0 0; padding-left: 20px; }
+  .help li { margin: 4px 0; }
+  .toast {
+    position: fixed; left: 50%; bottom: 24px; translate: -50% 0; background: var(--bone); color: var(--ink);
+    padding: 10px 16px; border-radius: 8px; font-weight: 700; font-size: 14px; opacity: 0; transition: opacity .3s; pointer-events: none;
+  }
+  .toast.is-on { opacity: 1; }
+  .empty { color: var(--ash); padding: 40px 0; }
+  .err { color: var(--bad); }
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>Projekte bearbeiten</h1>
+  <span class="status" id="status">Lädt …</span>
+  <a class="btn" href="../" target="_blank" rel="noopener">Website ansehen</a>
+  <button class="btn btn--main" type="button" id="save">projekte.json speichern</button>
+</header>
+
+<div class="wrap">
+  <aside class="list">
+    <ol id="list"></ol>
+    <button class="btn" type="button" id="add">+ Neues Projekt</button>
+    <div class="help" style="margin-top:18px">
+      <strong>So kommt eine Änderung online</strong>
+      <ol>
+        <li>Projekt hier bearbeiten oder neu anlegen.</li>
+        <li>Neues Video in Cloudflare R2 hochladen (gleicher Dateiname wie unten bei „Video“).</li>
+        <li>„projekte.json speichern“ klicken.</li>
+        <li>Im Infomaniak Web FTP hochladen: <code>projekte.json</code> in den Hauptordner, neue Bilder in <code>img</code>.</li>
+      </ol>
+    </div>
+  </aside>
+
+  <main class="edit" id="edit"><p class="empty">Projekt links auswählen.</p></main>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<template id="formTpl">
+  <h2 data-f="heading"></h2>
+
+  <fieldset>
+    <legend>Text</legend>
+    <label><span>Titel (gleich in beiden Sprachen)</span><input type="text" data-k="title" required></label>
+    <div class="row">
+      <div>
+        <p class="flag">DE · Deutsch</p>
+        <label><span>Art (z. B. Dokumentarfilm)</span><input type="text" data-k="de.type"></label>
+        <label><span>Meine Rolle (z. B. Regie, Kamera)</span><input type="text" data-k="de.role"></label>
+        <label><span>Beschreibung (1–2 Sätze)</span><textarea data-k="de.desc"></textarea></label>
+      </div>
+      <div>
+        <p class="flag">EN · English</p>
+        <label><span>Type (e.g. Documentary)</span><input type="text" data-k="en.type"></label>
+        <label><span>Role (e.g. Director, camera)</span><input type="text" data-k="en.role"></label>
+        <label><span>Description</span><textarea data-k="en.desc"></textarea></label>
+      </div>
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend>Bild</legend>
+    <div class="drop" data-f="drop" tabindex="0" role="button" aria-label="Standbild auswählen">
+      <strong>Standbild hierher ziehen</strong> oder klicken zum Auswählen<br>
+      <small>Am besten ein Frame aus dem Film, mindestens 1920 px breit. Daraus werden automatisch zwei Bildgrössen gemacht und heruntergeladen.</small>
+      <input type="file" accept="image/*" data-f="file" hidden>
+    </div>
+    <div class="imgs">
+      <figure><img data-f="thumbImg" alt=""><figcaption data-f="thumbPath"></figcaption></figure>
+      <figure><img data-f="stillImg" alt=""><figcaption data-f="stillPath"></figcaption></figure>
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend>Video</legend>
+    <label><span>Dateiname in Cloudflare R2</span><input type="text" data-k="videoName" placeholder="projekt.mp4"></label>
+    <p class="hint">Nur den Dateinamen, z. B. <code>fjaella.mp4</code>. Fehlt das Video, zeigt der Player automatisch „In Arbeit“.</p>
+    <label class="check"><input type="checkbox" data-k="real"> Echtes Projekt (ausschalten = als „Platzhalter“ markiert)</label>
+  </fieldset>
+
+  <fieldset>
+    <legend>Kachel in der Bildwolke</legend>
+    <div class="row">
+      <label><span>Format</span>
+        <select data-k="tileFormat">
+          <option value="">Normal</option>
+          <option value="wide">Querformat (breit)</option>
+          <option value="tall">Hochformat (gross)</option>
+        </select>
+      </label>
+      <label><span>Ausrichtung in der Spalte</span>
+        <select data-k="tileAlign">
+          <option value="">Automatisch</option>
+          <option value="left">Links</option>
+          <option value="right">Rechts</option>
+        </select>
+      </label>
+    </div>
+    <label><span>Grösse: <b data-f="sizeOut"></b></span><input type="range" min="0" max="1" step="0.05" data-k="tileSize" style="width:100%"></label>
+  </fieldset>
+
+  <fieldset>
+    <legend>Vorschau</legend>
+    <div class="preview">
+      <div class="tilepv"><img data-f="pvThumb" alt=""><span data-f="pvCap"></span></div>
+      <div class="playerpv">
+        <p class="meta" data-f="pvMeta"></p>
+        <h3 data-f="pvTitle"></h3>
+        <p data-f="pvDesc"></p>
+      </div>
+    </div>
+  </fieldset>
+
+  <button class="btn btn--bad" type="button" data-f="delete">Projekt löschen</button>
+</template>
+
+<script>
+/* Mini-CMS für julebuchmann.ch
+   Liest ../projekte.json, bearbeitet die Projekte im Browser und speichert eine neue projekte.json (Download).
+   Kein Server, keine Datenbank: Hochladen per Web FTP. Der Ordner admin/ ist im Infomaniak-Manager per Passwort geschützt. */
+(() => {
+  "use strict";
+  const $ = (s, el = document) => el.querySelector(s);
+  const DRAFT = "jb-cms-entwurf";
+  let data = null;        // { hinweis, projekte: [...] }
+  let current = -1;
+  let dirty = false;
+  const newImgs = {};     // Pfad -> Object-URL für frisch erzeugte Bilder (Vorschau vor dem Hochladen)
+
+  const toast = (msg) => { const t = $("#toast"); t.textContent = msg; t.classList.add("is-on"); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove("is-on"), 2200); };
+  const setDirty = (v) => {
+    dirty = v;
+    const s = $("#status");
+    s.textContent = v ? "Ungespeicherte Änderungen" : "Alles gespeichert";
+    s.classList.toggle("dirty", v);
+    try { v ? localStorage.setItem(DRAFT, JSON.stringify(data)) : localStorage.removeItem(DRAFT); } catch (_) {}
+  };
+  addEventListener("beforeunload", (e) => { if (dirty) { e.preventDefault(); e.returnValue = ""; } });
+
+  const slug = (s) => (s || "projekt").toLowerCase()
+    .replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue").replace(/ß/g, "ss")
+    .normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "projekt";
+  const src = (path) => newImgs[path] || (path ? "../" + path : "");
+  const get = (o, k) => k.split(".").reduce((a, b) => (a ? a[b] : undefined), o);
+  const set = (o, k, v) => { const ks = k.split("."); const last = ks.pop(); const t = ks.reduce((a, b) => (a[b] = a[b] || {}), o); t[last] = v; };
+
+  /* ---------- Laden ---------- */
+  async function load() {
+    try {
+      const r = await fetch("../projekte.json", { cache: "no-cache" });
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      data = await r.json();
+    } catch (err) {
+      $("#status").innerHTML = '<span class="err">projekte.json nicht gefunden (' + err.message + ')</span>';
+      data = { hinweis: "", projekte: [] };
+    }
+    let draft = null;
+    try { draft = JSON.parse(localStorage.getItem(DRAFT) || "null"); } catch (_) {}
+    if (draft && draft.projekte && confirm("Es gibt einen ungespeicherten Entwurf von deinem letzten Besuch. Weiterarbeiten?")) {
+      data = draft; setDirty(true);
+    } else { setDirty(false); }
+    renderList();
+    if (data.projekte.length) select(0);
+  }
+
+  /* ---------- Liste ---------- */
+  function renderList() {
+    const ol = $("#list");
+    ol.innerHTML = "";
+    data.projekte.forEach((p, i) => {
+      const li = document.createElement("li");
+      li.className = "item" + (i === current ? " is-active" : "");
+      li.innerHTML = `<img alt=""><div><b></b><small></small></div>
+        <div class="arrows"><button type="button" aria-label="Nach oben">▲</button><button type="button" aria-label="Nach unten">▼</button></div>`;
+      $("img", li).src = src(p.thumb);
+      $("b", li).textContent = p.title || "(ohne Titel)";
+      $("small", li).textContent = (p.de && p.de.type) || "";
+      li.addEventListener("click", (e) => { if (!e.target.closest(".arrows")) select(i); });
+      const [up, down] = li.querySelectorAll(".arrows button");
+      up.addEventListener("click", () => move(i, -1));
+      down.addEventListener("click", () => move(i, 1));
+      ol.appendChild(li);
+    });
+  }
+  function move(i, d) {
+    const j = i + d;
+    if (j < 0 || j >= data.projekte.length) return;
+    const a = data.projekte;
+    [a[i], a[j]] = [a[j], a[i]];
+    if (current === i) current = j; else if (current === j) current = i;
+    setDirty(true); renderList();
+  }
+
+  /* ---------- Formular ---------- */
+  function select(i) {
+    current = i;
+    renderList();
+    const p = data.projekte[i];
+    const edit = $("#edit");
+    edit.innerHTML = "";
+    edit.appendChild($("#formTpl").content.cloneNode(true));
+    const f = (n) => $(`[data-f="${n}"]`, edit);
+
+    // Werte eintragen
+    edit.querySelectorAll("[data-k]").forEach((el) => {
+      const k = el.dataset.k;
+      let v;
+      if (k === "videoName") v = (p.video || "").replace(/^video\//, "");
+      else if (k === "real") v = p.real !== false;
+      else if (k === "tileFormat") v = p.tile && p.tile.wide ? "wide" : p.tile && p.tile.tall ? "tall" : "";
+      else if (k === "tileAlign") v = (p.tile && p.tile.align) || "";
+      else if (k === "tileSize") v = p.tile && p.tile.size != null ? p.tile.size : 0.5;
+      else v = get(p, k) || "";
+      if (el.type === "checkbox") el.checked = v; else el.value = v;
+      el.addEventListener("input", () => { write(p, el); preview(); setDirty(true); if (k === "title" || k === "de.type") renderList(); });
+      el.addEventListener("change", () => { write(p, el); preview(); setDirty(true); });
+    });
+
+    // Bild
+    const drop = f("drop"), file = f("file");
+    drop.addEventListener("click", () => file.click());
+    drop.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); file.click(); } });
+    drop.addEventListener("dragover", (e) => { e.preventDefault(); drop.classList.add("is-over"); });
+    drop.addEventListener("dragleave", () => drop.classList.remove("is-over"));
+    drop.addEventListener("drop", (e) => { e.preventDefault(); drop.classList.remove("is-over"); if (e.dataTransfer.files[0]) makeImages(p, e.dataTransfer.files[0]); });
+    file.addEventListener("change", () => { if (file.files[0]) makeImages(p, file.files[0]); });
+
+    f("delete").addEventListener("click", () => {
+      if (!confirm(`„${p.title}“ wirklich aus der Liste löschen? (Bilder und Video bleiben auf dem Server.)`)) return;
+      data.projekte.splice(i, 1);
+      setDirty(true);
+      current = -1; renderList();
+      if (data.projekte.length) select(Math.min(i, data.projekte.length - 1)); else $("#edit").innerHTML = '<p class="empty">Keine Projekte.</p>';
+    });
+
+    preview();
+  }
+
+  function write(p, el) {
+    const k = el.dataset.k;
+    const v = el.type === "checkbox" ? el.checked : el.value;
+    if (k === "videoName") { p.video = v.trim() ? "video/" + v.trim().replace(/^video\//, "") : ""; return; }
+    if (k === "real") { p.real = v; return; }
+    if (k.startsWith("tile")) {
+      const t = p.tile || {};
+      if (k === "tileFormat") { delete t.wide; delete t.tall; if (v) t[v] = true; }
+      if (k === "tileAlign") { if (v) t.align = v; else delete t.align; }
+      if (k === "tileSize") t.size = parseFloat(v);
+      if (Object.keys(t).length) p.tile = t; else delete p.tile;
+      return;
+    }
+    set(p, k, v);
+  }
+
+  function preview() {
+    const p = data.projekte[current], edit = $("#edit");
+    const f = (n) => $(`[data-f="${n}"]`, edit);
+    f("heading").textContent = p.title || "Neues Projekt";
+    f("thumbImg").src = src(p.thumb); f("thumbPath").textContent = "Vorschaubild: " + (p.thumb || "–");
+    f("stillImg").src = src(p.img); f("stillPath").textContent = "Standbild: " + (p.img || "–");
+    f("pvThumb").src = src(p.thumb);
+    f("pvThumb").style.aspectRatio = p.tile && p.tile.tall ? "3/4" : "16/10";
+    f("pvCap").textContent = `${p.title} · ${(p.de && p.de.type) || ""}`;
+    f("pvMeta").textContent = [p.de && p.de.type, p.de && p.de.role, p.real === false ? "Platzhalter" : ""].filter(Boolean).join(" · ");
+    f("pvTitle").textContent = p.title;
+    f("pvDesc").textContent = (p.de && p.de.desc) || "";
+    const size = p.tile && p.tile.size != null ? p.tile.size : 0.5;
+    f("sizeOut").textContent = Math.round(size * 100) + " %";
+  }
+
+  /* ---------- Bilder im Browser verkleinern ---------- */
+  function loadImage(fileObj) {
+    return new Promise((res, rej) => {
+      const url = URL.createObjectURL(fileObj);
+      const im = new Image();
+      im.onload = () => res(im);
+      im.onerror = () => rej(new Error("Bild konnte nicht gelesen werden"));
+      im.src = url;
+    });
+  }
+  function encode(im, maxW) {
+    const w = Math.min(maxW, im.naturalWidth), h = Math.round(im.naturalHeight * w / im.naturalWidth);
+    const c = document.createElement("canvas"); c.width = w; c.height = h;
+    const g = c.getContext("2d"); g.imageSmoothingQuality = "high"; g.drawImage(im, 0, 0, w, h);
+    // WebP, wenn der Browser es kann (Chrome, Firefox), sonst JPEG (z. B. ältere Safari)
+    return new Promise((res) => c.toBlob((b) => {
+      if (b && b.type === "image/webp") res({ blob: b, ext: "webp" });
+      else c.toBlob((j) => res({ blob: j, ext: "jpg" }), "image/jpeg", 0.85);
+    }, "image/webp", 0.82));
+  }
+  function download(blob, name) {
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob); a.download = name;
+    document.body.appendChild(a); a.click(); a.remove();
+  }
+  async function makeImages(p, fileObj) {
+    try {
+      const im = await loadImage(fileObj);
+      const base = slug(p.title);
+      const still = await encode(im, 1920), thumb = await encode(im, 1280);
+      const stillName = `${base}-still.${still.ext}`, thumbName = `${base}-thumb.${thumb.ext}`;
+      p.img = "img/" + stillName; p.thumb = "img/" + thumbName;
+      newImgs[p.img] = URL.createObjectURL(still.blob); newImgs[p.thumb] = URL.createObjectURL(thumb.blob);
+      download(still.blob, stillName);
+      setTimeout(() => download(thumb.blob, thumbName), 400);
+      setDirty(true); renderList(); preview();
+      toast(`2 Bilder heruntergeladen: in den Ordner „img“ hochladen`);
+    } catch (err) { toast(err.message); }
+  }
+
+  /* ---------- Neu / Speichern ---------- */
+  $("#add").addEventListener("click", () => {
+    data.projekte.unshift({
+      title: "Neues Projekt",
+      de: { type: "", role: "", desc: "" }, en: { type: "", role: "", desc: "" },
+      img: "", thumb: "", video: "", real: true,
+    });
+    setDirty(true); select(0);
+    const t = $('[data-k="title"]'); t.focus(); t.select();
+  });
+
+  $("#save").addEventListener("click", () => {
+    const missing = data.projekte.filter((p) => !p.title || !p.thumb || !p.img);
+    if (missing.length && !confirm(`${missing.length} Projekt(e) ohne Titel oder Bild. Trotzdem speichern?`)) return;
+    const out = JSON.stringify(data, null, 2) + "\n";
+    download(new Blob([out], { type: "application/json" }), "projekte.json");
+    setDirty(false);
+    toast("projekte.json gespeichert: jetzt per Web FTP hochladen");
+  });
+
+  load();
+})();
+</script>
+</body>
+</html>

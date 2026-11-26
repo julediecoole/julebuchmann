@@ -4,7 +4,7 @@
    Zum Testen mit lokalen Videos: VIDEO_BASE = "video/" setzen. */
 const VIDEO_BASE = "https://pub-ef171a0094e444728aa668ad2a0d800e.r2.dev/";
 const videoUrl = (path) => VIDEO_BASE + path.replace(/^video\//, "");
-(() => {
+(async () => {
   "use strict";
 
 
@@ -19,57 +19,24 @@ const videoUrl = (path) => VIDEO_BASE + path.replace(/^video\//, "");
      tile:  optional, z.B. { wide: true } = Querformat, { tall: true, size: 1 } = grosses Hochformat,
             size = Grösse (0–1), align: "left"/"right"
      ====================================================== */
-  const PROJECTS = [
-    { title: "Fjälla", type: "Dokumentarfilm", role: "Regie, Kamera, Schnitt", img: "img/fjaella-still.webp", thumb: "img/fjaella-thumb.webp", video: "video/fjaella.mp4", real: true, tile: { wide: true },
-      desc: "Ein Dokumentarfilm über Freundschaft und das Leben für die Musik." },
-    { title: "Jonny Breaux", type: "Livesession", role: "Kamera", img: "img/jonny-breaux-still.webp", thumb: "img/jonny-breaux-thumb.webp", video: "video/jonny-breaux.mp4", real: true,
-      desc: "One-Shot-Livesession mit drei Songs von Jonny Breaux, ohne Schnitt am Stück gedreht." },
-    { title: "Brennpunkt Welschdörfli", type: "Reportage", role: "Regie, Schnitt", img: "img/welschdoerfli-still.webp", thumb: "img/welschdoerfli-thumb.webp", video: "video/welschdoerfli.mp4", real: true,
-      desc: "Reportage über das legendäre Churer Welschdörfli." },
-    { title: "We Should Get Married", type: "Musikvideo", role: "Kamera, Color Grading", img: "img/photobooth-still.webp", thumb: "img/photobooth-thumb.webp", video: "video/photobooth.mp4", real: true,
-      desc: "Musikvideo für Jonny Breaux zum Song „We Should Get Married“." },
-    { title: "Necessaire", type: "Forschungsprojekt", role: "Schnitt, Color Grading", img: "img/necessaire-still.webp", thumb: "img/necessaire-thumb.webp", video: "video/necessaire.mp4", real: true, tile: { wide: true, size: 0.62, pair: "Queer durch Berlin" },
-      desc: "Ein Video zu einem Necessaire für das Rätische Museum in Chur." },
-    { title: "Queer durch Berlin", type: "Dokumentarfilm", role: "Regie", img: "img/queer-berlin-still.webp", thumb: "img/queer-berlin-thumb.webp", video: "video/queer-berlin.mp4", real: true, tile: { tall: true, size: 1 },
-      desc: "Ein Dokumentarfilm über queeres Leben in Berlin." },
-    { title: "Oakley", type: "Werbespot (Spec)", role: "Regie, Kamera, Schnitt", img: "img/oakley-still.webp", thumb: "img/oakley-thumb.webp", video: "video/oakley.mp4", real: true,
-      desc: "Spec-Werbespot für Oakley, entstanden als Studienprojekt an der FHGR." },
-    { title: "Segelschule Thunersee", type: "Lehrvideo-Reihe", role: "Alles selbst, inkl. Drohne", img: "img/segelschule-still.webp", thumb: "img/segelschule-thumb.webp", video: "video/rueckwaerts-anlegen.mp4", real: true, tile: { tall: true, size: 1 },
-      desc: "Videoreihe für die Segelschule Thunersee: Infovideos, wie man Motorboot fährt. Hier: rückwärts anlegen." },
-    { title: "BERN131", type: "Imagefilm", role: "Kamera", img: "img/bern131-still.webp", thumb: "img/bern131-thumb.webp", video: "video/bern131.mp4", real: true,
-      desc: "Für Losinger Marazzi. Ein Blick auf den Bau von BERN131." },
-    { title: "Hochwasser", type: "Infovideo", role: "Alles selbst", img: "img/hochwasser-still.webp", thumb: "img/hochwasser-thumb.webp", video: "video/hochwasser.mp4", real: true,
-      desc: "Video für ein Forschungsprojekt der Universität Bern über Hochwassergefahr." },
-    { title: "Patschifig", type: "3D-Intro (fiktiv)", role: "Alles selbst, in Blender", img: "img/patschifig-still.webp", thumb: "img/patschifig-thumb.webp", video: "video/patschifig.mp4", real: true,
-      desc: "Fiktives Intro für ein Format bei RTR. Komplett selbst in Blender gebaut, beleuchtet, animiert und gerendert." },
-    { title: "Cheer me on", type: "Porträt", role: "Kamera", img: "img/cheer-me-on-still.webp", thumb: "img/cheer-me-on-thumb.webp", video: "video/cheer-me-on.mp4", real: true, tile: { wide: true, size: 0.6 },
-      desc: "Porträt von Shakira, Cheerleaderin bei den Calanda Broncos." },
-    { title: "Leben mit dem Wind", type: "Reportage", role: "Alles selbst", img: "img/leben-mit-dem-wind-still.webp", thumb: "img/leben-mit-dem-wind-thumb.webp", video: "video/leben-mit-dem-wind.mp4", real: true, tile: { wide: true, size: 0.6 },
-      desc: "Kurz-Doku mit Interviews der Segler:innen Ikke Huber und Maja Siegenthaler." },
-    { title: "Nacht der Forschung", type: "Eventfilm", role: "Alles selbst", img: "img/nachtderforschung-still.webp", thumb: "img/nachtderforschung-thumb.webp", video: "video/nachtderforschung.mp4", real: true,
-      desc: "Nacht der Forschung 2025 an der Universität Bern: Das Mobiliar Lab für Naturrisiken zeigt mit einem Lego-Modell, wie Hochwasser entsteht." },
-  ];
+  /* Die Projekte stehen in projekte.json und werden mit admin/ bearbeitet (Mini-CMS).
+     Pro Projekt: title, de {type, role, desc}, en {type, role, desc}, img, thumb, video, real, tile */
+  const loadProjects = async () => {
+    try {
+      const r = await fetch("projekte.json", { cache: "no-cache" });
+      if (!r.ok) throw new Error(r.status);
+      const data = await r.json();
+      return (data.projekte || []).map((p) => ({ ...p, type: p.de.type, role: p.de.role, desc: p.de.desc }));
+    } catch (err) {
+      console.warn("projekte.json konnte nicht geladen werden (lokal bitte über einen kleinen Server öffnen):", err);
+      return [];
+    }
+  };
+  const PROJECTS = await loadProjects();
 
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 
-  /* Englische Texte zu den Projekten (Titel bleiben gleich) */
-  const PROJECTS_EN = {
-    "Fjälla": { type: "Documentary", role: "Director, camera, editing", desc: "A documentary about friendship and a life devoted to music." },
-    "Jonny Breaux": { type: "Live session", role: "Camera", desc: "One-shot live session with three songs by Jonny Breaux, filmed in a single take." },
-    "Brennpunkt Welschdörfli": { type: "Report", role: "Director, editing", desc: "A report on Chur’s legendary Welschdörfli." },
-    "We Should Get Married": { type: "Music video", role: "Camera, colour grading", desc: "Music video for Jonny Breaux’s song “We Should Get Married”." },
-    "Necessaire": { type: "Research project", role: "Editing, colour grading", desc: "A video about a toiletry bag for the Rhaetian Museum in Chur." },
-    "Queer durch Berlin": { type: "Documentary", role: "Director", desc: "A documentary about queer life in Berlin." },
-    "Oakley": { type: "Commercial (spec)", role: "Director, camera, editing", desc: "Spec commercial for Oakley, made as a student project at FHGR." },
-    "Segelschule Thunersee": { type: "Instructional series", role: "Everything, incl. drone", desc: "Video series for the Thunersee sailing school on how to drive a motorboat. Here: reversing into a berth." },
-    "BERN131": { type: "Corporate film", role: "Camera", desc: "For Losinger Marazzi. A look at the construction of BERN131." },
-    "Hochwasser": { type: "Explainer", role: "Everything", desc: "Video for a University of Bern research project on flood risk." },
-    "Patschifig": { type: "3D intro (fictional)", role: "Everything, in Blender", desc: "Fictional intro for an RTR programme. Built, lit, animated and rendered entirely in Blender." },
-    "Cheer me on": { type: "Portrait", role: "Camera", desc: "Portrait of Shakira, cheerleader with the Calanda Broncos." },
-    "Leben mit dem Wind": { type: "Report", role: "Everything", desc: "Short documentary with interviews of the sailors Ikke Huber and Maja Siegenthaler." },
-    "Nacht der Forschung": { type: "Event film", role: "Everything", desc: "Night of Research 2025 at the University of Bern: the Mobiliar Lab for Natural Risks uses a Lego model to show how floods happen." },
-  };
 
   /* ======================================================
      SPRACHE Deutsch / Englisch
@@ -82,7 +49,7 @@ const videoUrl = (path) => VIDEO_BASE + path.replace(/^video\//, "");
     LANG = q === "en" || q === "de" ? q : (localStorage.getItem("lang") === "en" ? "en" : "de");
   } catch (_) {}
   const t = (de, en) => (LANG === "en" ? en : de);
-  const pf = (p, k) => (LANG === "en" && PROJECTS_EN[p.title] && PROJECTS_EN[p.title][k]) || p[k];
+  const pf = (p, k) => (LANG === "en" && p.en && p.en[k]) || p[k];
   const META = {
     de: "Jule Buchmann – Filmemacherin aus Bern. Zwischen Dokumentarfilm, Werbung und allem dazwischen.",
     en: "Jule Buchmann – filmmaker from Bern. Documentary, commercials and everything in between.",
@@ -152,6 +119,10 @@ const videoUrl = (path) => VIDEO_BASE + path.replace(/^video\//, "");
     // Spalten, damit hintere Projekte in der Liste weiter unten auftauchen.
     field.innerHTML = "";
     columns = [];
+    if (!PROJECTS.length) {
+      field.innerHTML = `<p class="label" style="padding:40px 0">${t("Projekte konnten nicht geladen werden.", "Projects could not be loaded.")}</p>`;
+      return;
+    }
     let seed = 7;
     const rand = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
     const W = field.clientWidth, H = field.clientHeight;
