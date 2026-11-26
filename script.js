@@ -52,6 +52,73 @@ const videoUrl = (path) => VIDEO_BASE + path.replace(/^video\//, "");
 
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+
+  /* Englische Texte zu den Projekten (Titel bleiben gleich) */
+  const PROJECTS_EN = {
+    "Fjälla": { type: "Documentary", role: "Director, camera, editing", desc: "A documentary about friendship and a life devoted to music." },
+    "Jonny Breaux": { type: "Live session", role: "Camera", desc: "One-shot live session with three songs by Jonny Breaux, filmed in a single take." },
+    "Brennpunkt Welschdörfli": { type: "Report", role: "Director, editing", desc: "A report on Chur’s legendary Welschdörfli." },
+    "We Should Get Married": { type: "Music video", role: "Camera, colour grading", desc: "Music video for Jonny Breaux’s song “We Should Get Married”." },
+    "Necessaire": { type: "Research project", role: "Editing, colour grading", desc: "A video about a toiletry bag for the Rhaetian Museum in Chur." },
+    "Queer durch Berlin": { type: "Documentary", role: "Director", desc: "A documentary about queer life in Berlin." },
+    "Oakley": { type: "Commercial (spec)", role: "Director, camera, editing", desc: "Spec commercial for Oakley, made as a student project at FHGR." },
+    "Segelschule Thunersee": { type: "Instructional series", role: "Everything, incl. drone", desc: "Video series for the Thunersee sailing school on how to drive a motorboat. Here: reversing into a berth." },
+    "BERN131": { type: "Corporate film", role: "Camera", desc: "For Losinger Marazzi. A look at the construction of BERN131." },
+    "Hochwasser": { type: "Explainer", role: "Everything", desc: "Video for a University of Bern research project on flood risk." },
+    "Patschifig": { type: "3D intro (fictional)", role: "Everything, in Blender", desc: "Fictional intro for an RTR programme. Built, lit, animated and rendered entirely in Blender." },
+    "Cheer me on": { type: "Portrait", role: "Camera", desc: "Portrait of Shakira, cheerleader with the Calanda Broncos." },
+    "Leben mit dem Wind": { type: "Report", role: "Everything", desc: "Short documentary with interviews of the sailors Ikke Huber and Maja Siegenthaler." },
+    "Nacht der Forschung": { type: "Event film", role: "Everything", desc: "Night of Research 2025 at the University of Bern: the Mobiliar Lab for Natural Risks uses a Lego model to show how floods happen." },
+  };
+
+  /* ======================================================
+     SPRACHE Deutsch / Englisch
+     Texte im HTML: data-en="…" (Inhalt), data-en-aria / data-en-alt (Beschriftungen)
+     Standard ist Deutsch; die Wahl wird gespeichert, ?lang=en öffnet direkt Englisch
+     ====================================================== */
+  let LANG = "de";
+  try {
+    const q = new URLSearchParams(location.search).get("lang");
+    LANG = q === "en" || q === "de" ? q : (localStorage.getItem("lang") === "en" ? "en" : "de");
+  } catch (_) {}
+  const t = (de, en) => (LANG === "en" ? en : de);
+  const pf = (p, k) => (LANG === "en" && PROJECTS_EN[p.title] && PROJECTS_EN[p.title][k]) || p[k];
+  const META = {
+    de: "Jule Buchmann – Filmemacherin aus Bern. Zwischen Dokumentarfilm, Werbung und allem dazwischen.",
+    en: "Jule Buchmann – filmmaker from Bern. Documentary, commercials and everything in between.",
+  };
+  const swapAttr = (sel, key, attr) => $$(sel).forEach((el) => {
+    const store = "de" + key;
+    if (el.dataset[store] === undefined) el.dataset[store] = el.getAttribute(attr) || "";
+    el.setAttribute(attr, LANG === "en" ? el.dataset["en" + key] : el.dataset[store]);
+  });
+  const applyLang = () => {
+    const en = LANG === "en";
+    document.documentElement.lang = en ? "en" : "de-CH";
+    $$("[data-en]").forEach((el) => {
+      if (el.dataset.de === undefined) el.dataset.de = el.innerHTML;
+      el.innerHTML = en ? el.dataset.en : el.dataset.de;
+    });
+    swapAttr("[data-en-aria]", "Aria", "aria-label");
+    swapAttr("[data-en-alt]", "Alt", "alt");
+    const md = document.querySelector('meta[name="description"]');
+    if (md) md.content = META[LANG];
+    const lb = $("#langBtn");
+    if (lb) {
+      lb.textContent = en ? "DE" : "EN";
+      lb.lang = en ? "de" : "en";
+      lb.setAttribute("aria-label", en ? "Auf Deutsch wechseln" : "Switch to English");
+    }
+    document.dispatchEvent(new Event("langchange"));
+  };
+  applyLang();
+  const langBtn = $("#langBtn");
+  if (langBtn) langBtn.addEventListener("click", () => {
+    LANG = LANG === "en" ? "de" : "en";
+    try { localStorage.setItem("lang", LANG); } catch (_) {}
+    try { const u = new URL(location.href); u.searchParams.delete("lang"); history.replaceState(history.state, "", u); } catch (_) {}
+    applyLang();
+  });
   const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   let vh = innerHeight, vw = innerWidth;
@@ -121,8 +188,9 @@ const videoUrl = (path) => VIDEO_BASE + path.replace(/^video\//, "");
         b.className = "tile";
         b.style.left = x + "px";
         b.style.width = w + "px";
-        b.innerHTML = `<img src="${p.thumb}" alt="" loading="lazy" decoding="async" style="aspect-ratio:${tall ? "3/4" : "16/10"}"><span class="tile__cap">${p.title} · ${p.type}</span>`;
-        b.setAttribute("aria-label", `${p.title}: Video ansehen`);
+        b.innerHTML = `<img src="${p.thumb}" alt="" loading="lazy" decoding="async" style="aspect-ratio:${tall ? "3/4" : "16/10"}"><span class="tile__cap">${p.title} · ${pf(p, "type")}</span>`;
+        b.dataset.i = PROJECTS.indexOf(p);
+        b.setAttribute("aria-label", `${p.title}: ${t("Video ansehen", "watch video")}`);
         b.addEventListener("click", () => openFromPage(PROJECTS.indexOf(p)));
         field.appendChild(b);
         items.push({ el: b, y0, h, p });
@@ -210,15 +278,29 @@ const videoUrl = (path) => VIDEO_BASE + path.replace(/^video\//, "");
     $("#plMsg").hidden = false;
   });
 
+  function fillPlayerText() {
+    const p = PROJECTS[current]; if (!p) return;
+    $("#plMeta").textContent = [pf(p, "type"), pf(p, "role"), p.real ? "" : t("Platzhalter", "Placeholder")].filter(Boolean).join(" · ");
+    $("#plTitle").textContent = p.title;
+    $("#plDesc").textContent = pf(p, "desc");
+  }
+  // Sprache gewechselt: Bildbeschriftungen und offenen Player nachführen
+  document.addEventListener("langchange", () => {
+    $$(".tile").forEach((b) => {
+      const p = PROJECTS[b.dataset.i]; if (!p) return;
+      const cap = $(".tile__cap", b); if (cap) cap.textContent = `${p.title} · ${pf(p, "type")}`;
+      b.setAttribute("aria-label", `${p.title}: ${t("Video ansehen", "watch video")}`);
+    });
+    if (player.open) fillPlayerText();
+  });
+
   function openProject(i) {
     current = (i + PROJECTS.length) % PROJECTS.length;
     const p = PROJECTS[current];
     plVideo.poster = p.img;
     plLoading.hidden = false; $("#plMsg").hidden = true; plVideo.controls = true; $("#plFull").hidden = false;
     plVideo.src = videoUrl(p.video);
-    $("#plMeta").textContent = [p.type, p.role, p.real ? "" : "Platzhalter"].filter(Boolean).join(" · ");
-    $("#plTitle").textContent = p.title;
-    $("#plDesc").textContent = p.desc;
+    fillPlayerText();
     $("#plCount").textContent = `${String(current + 1).padStart(2, "0")} / ${String(PROJECTS.length).padStart(2, "0")}`;
     if (!player.open) { if (typeof player.showModal === "function") player.showModal(); else player.setAttribute("open", ""); plVideo.focus({ preventScroll: true }); }
     const pr = plVideo.play(); if (pr && pr.catch) pr.catch(() => {});
@@ -331,13 +413,16 @@ const videoUrl = (path) => VIDEO_BASE + path.replace(/^video\//, "");
   });
 
   /* ---------- Text, der beim Scrollen "aufleuchtet" ---------- */
-  const reveals = $$(".reveal").map((el) => {
+  let reveals = [];
+  const buildReveals = () => { reveals = $$(".reveal").map((el) => {
     // Zeilenumbrüche (<br>) aus dem HTML bleiben erhalten
     el.innerHTML = el.innerHTML.split(/<br\s*\/?>/i)
       .map((part) => part.trim().split(/\s+/).filter(Boolean).map((w) => `<span class="w">${w}</span>`).join(" "))
       .join("<br>");
     return { el, words: $$(".w", el) };
-  });
+  }); };
+  buildReveals();
+  document.addEventListener("langchange", buildReveals);
 
   /* ---------- Logo/Links dunkel über dem hellen Kontaktbereich ---------- */
   const lightSecs = [...$$(".band--bone")];
@@ -372,10 +457,10 @@ const videoUrl = (path) => VIDEO_BASE + path.replace(/^video\//, "");
   const intro = $(".intro");
   const reelBox = $("#showreel");
   const reelSec = $(".reel"), cards = $$(".reel__card").map((el) => ({ el, par: parseFloat(el.dataset.par), base: getComputedStyle(el).transform }));
-  const scatter = $$(".scatter").map((el) => ({ el, par: parseFloat(el.dataset.par) }));
   const marquees = $$(".marquee").map((m) => ({ m, track: $(".marquee__track", m), speed: parseFloat(m.dataset.speed), x: 0 }));
   // Schriftgrösse neu einpassen, sobald die Schriften wirklich geladen sind
   if (document.fonts) { const refit = () => marquees.forEach((q) => { q.fitW = 0; }); document.fonts.ready.then(refit); document.fonts.addEventListener("loadingdone", refit); }
+  document.addEventListener("langchange", () => marquees.forEach((q) => { q.fitW = 0; }));
   const work = $(".work");
   /* Übergang zu "Über mich": "none" (fixe Kante, Standard), "leak" (Light Leak), "iris" (Kamerablende) oder "focus" (Schärfe ziehen) */
   const TRANSITION = "none";
@@ -512,7 +597,7 @@ const videoUrl = (path) => VIDEO_BASE + path.replace(/^video\//, "");
     cards.forEach(({ el, par, base }) => {
       el.style.transform = `translateY(${rp * par * vh * 1.6}px) ${base === "none" ? "" : base}`;
     });
-    scatter.forEach(({ el, par }) => { el.style.transform = `translate3d(0, ${Math.round(rp * par * vh * 1.6)}px, 0)`; });
+    // Regel für die ganze Seite: Bilder schweben (Parallax), Text steht still
 
     /* Laufschriften: Zeit + Scroll */
     marquees.forEach((q) => {
@@ -693,8 +778,8 @@ const videoUrl = (path) => VIDEO_BASE + path.replace(/^video\//, "");
       const t = document.createElement("textarea"); t.value = addr; t.setAttribute("readonly", ""); t.style.position = "fixed"; t.style.opacity = "0";
       document.body.appendChild(t); t.select(); try { ok = document.execCommand("copy"); } catch (_) {} t.remove();
     }
-    copy.textContent = ok ? "Kopiert" : addr;
-    setTimeout(() => { copy.textContent = "Adresse kopieren"; set(false); }, 1600);
+    copy.textContent = ok ? t("Kopiert", "Copied") : addr;
+    setTimeout(() => { copy.textContent = t("Adresse kopieren", "Copy address"); set(false); }, 1600);
   });
 })();
 

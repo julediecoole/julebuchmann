@@ -573,3 +573,14 @@ button.contact__mail:hover, button.contact__mail[aria-expanded="true"] { text-de
 .reel__head .label { margin: 0; }
 .reel__label { font-weight: 800; color: var(--bone); opacity: .7; max-width: none; line-height: 1; }
 @media (max-width: 700px) { .reel__head { margin-bottom: 14vh; } }
+
+/* ---------- Sprachumschalter DE / EN (sieht aus wie die Nav-Links, mit feiner Umrandung) ---------- */
+.top-nav .lang {
+  font: 800 11px/1 var(--font-sans); font-stretch: 125%; letter-spacing: .08em;
+  color: #fff; background: none; border: 1px solid currentColor; border-radius: 3px;
+  padding: 3px 5px 2px; margin: -4px 0 0; cursor: pointer;
+}
+.top-nav .lang:hover, .top-nav .lang:focus-visible { background: #fff; color: #000; }
+/* englische Wörter sind länger: rechte Wörter von rechts her ausrichten */
+html[lang="en"] .scatter--r { left: auto; right: 1.5%; }
+html[lang="en"] .scatter--i { left: auto; right: 3%; }

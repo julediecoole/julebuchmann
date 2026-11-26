@@ -236,23 +236,24 @@
  ]
 }
 </script>
-<link rel="stylesheet" href="style.css?v=1028">
+<link rel="stylesheet" href="style.css?v=1126">
 </head>
 <body>
 
 <!-- ============ FIXE UI (Logo links, Links rechts) ============ -->
-<a class="corner-logo" id="cornerLogo" href="#top" aria-label="Nach oben" tabindex="-1"><svg viewBox="0 0 94.5 80.31" width="47" height="40" aria-hidden="true"><path d="M6.84,80.3c-10.08.4-7.4-11.31-2.26-16.05,6.68-7.39,18.55-9.07,25.42-15.79C45.25,13.9,46.62,4.96,44.59,3.79c-.72-.42-1.63.21-5.93,2.68-6.16,3.54-8.05,4.4-10.45,4.79-1.48.24-4.75.57-5.05-.31-.5-1.5,7.96-5.6,13.77-7.86,6.62-2.58,10-3.95,11.67-2.49,3.17,2.77.32,10.95-3.57,21.81-5.45,15.21-10.72,22.55-7.89,25.73,2.82,3.17,11.51-.4,13.12,3.08.26.56.41,1.47-.01,2.01-1.02,1.3-4.34-.89-8.96-.21,0,0-1.47.22-3.64,1.12-9.3,3.85-19,25.69-30.8,26.17ZM5.1,76.26c2.73,1.79,8.89-2.65,12.24-6.32,3.38-3.7,6.96-9.97,5.49-11.36-2.5-2.38-20.27,8.82-18.95,15.64.05.24.27,1.42,1.22,2.04Z"/><path d="M58.27,70.16c-1.26-.02-3.32-.33-4.95-1.84-9.28-8.6,10.54-45.54,22.24-49.03.53-.16,1.82-.53,2.35.06,2.34,2.57-13.9,19.18-11.55,21.86.42.48,1.51.61,4.23-.51C124.04,4.69,43.77.31,28.57,33.41c-4.54,11.07,11.21,17.29,6.89,18.25-9.28-1.59-11.83-11.57-8.4-20.17,15.71-38.8,108.12-28.05,46.48,11.27-.89,3.46,2.91,6.47,3.01,10.05.81,7.21-9.65,17.47-18.28,17.35ZM59.8,66.49c8.11-1.21,13.13-16.38,9.23-18.84-3.44-2.14-12.76,7.05-13.25,11.15-1.4,4.37.16,8.37,4.02,7.69Z"/></svg></a>
-<a class="side-logo" href="#top" aria-label="Nach oben">Jule Buchmann</a>
-<nav class="top-nav" aria-label="Hauptnavigation">
-  <a href="#arbeiten">Arbeiten</a>
-  <a href="#ueber-mich">Über mich</a>
-  <a href="#kontakt">Kontakt</a>
+<a class="corner-logo" id="cornerLogo" href="#top" aria-label="Nach oben" data-en-aria="Back to top" tabindex="-1"><svg viewBox="0 0 94.5 80.31" width="47" height="40" aria-hidden="true"><path d="M6.84,80.3c-10.08.4-7.4-11.31-2.26-16.05,6.68-7.39,18.55-9.07,25.42-15.79C45.25,13.9,46.62,4.96,44.59,3.79c-.72-.42-1.63.21-5.93,2.68-6.16,3.54-8.05,4.4-10.45,4.79-1.48.24-4.75.57-5.05-.31-.5-1.5,7.96-5.6,13.77-7.86,6.62-2.58,10-3.95,11.67-2.49,3.17,2.77.32,10.95-3.57,21.81-5.45,15.21-10.72,22.55-7.89,25.73,2.82,3.17,11.51-.4,13.12,3.08.26.56.41,1.47-.01,2.01-1.02,1.3-4.34-.89-8.96-.21,0,0-1.47.22-3.64,1.12-9.3,3.85-19,25.69-30.8,26.17ZM5.1,76.26c2.73,1.79,8.89-2.65,12.24-6.32,3.38-3.7,6.96-9.97,5.49-11.36-2.5-2.38-20.27,8.82-18.95,15.64.05.24.27,1.42,1.22,2.04Z"/><path d="M58.27,70.16c-1.26-.02-3.32-.33-4.95-1.84-9.28-8.6,10.54-45.54,22.24-49.03.53-.16,1.82-.53,2.35.06,2.34,2.57-13.9,19.18-11.55,21.86.42.48,1.51.61,4.23-.51C124.04,4.69,43.77.31,28.57,33.41c-4.54,11.07,11.21,17.29,6.89,18.25-9.28-1.59-11.83-11.57-8.4-20.17,15.71-38.8,108.12-28.05,46.48,11.27-.89,3.46,2.91,6.47,3.01,10.05.81,7.21-9.65,17.47-18.28,17.35ZM59.8,66.49c8.11-1.21,13.13-16.38,9.23-18.84-3.44-2.14-12.76,7.05-13.25,11.15-1.4,4.37.16,8.37,4.02,7.69Z"/></svg></a>
+<a class="side-logo" href="#top" aria-label="Nach oben" data-en-aria="Back to top">Jule Buchmann</a>
+<nav class="top-nav" aria-label="Hauptnavigation" data-en-aria="Main navigation">
+  <a href="#arbeiten" data-en="Work">Arbeiten</a>
+  <a href="#ueber-mich" data-en="About">Über mich</a>
+  <a href="#kontakt" data-en="Contact">Kontakt</a>
+  <button class="lang" type="button" id="langBtn" lang="en" aria-label="Switch to English">EN</button>
 </nav>
 <canvas class="iris" id="iris" aria-hidden="true"></canvas>
 <div class="grain" aria-hidden="true"></div>
 
 <main id="top">
-  <h1 class="sr-only">Jule Buchmann – Filmemacherin aus Bern: Dokumentarfilm, Imagefilm und Werbefilm, Regie und Kamera</h1>
+  <h1 class="sr-only" data-en="Jule Buchmann – filmmaker from Bern: documentary, corporate and commercial film, directing and camera">Jule Buchmann – Filmemacherin aus Bern: Dokumentarfilm, Imagefilm und Werbefilm, Regie und Kamera</h1>
 
   <!-- Showreel: stumm im Loop über den ganzen Bildschirm (Handy lädt die kleinere Version) -->
   <section class="intro" data-scene="Showreel" aria-label="Showreel">
@@ -272,10 +273,10 @@
   <section class="about band band--blood" id="vorstellung" data-scene="Vorstellung">
     <svg class="tear" viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0,100 L0,58 C70,40 150,38 230,56 C300,72 360,86 450,70 C540,54 590,30 680,36 C770,42 800,74 880,72 C935,70 970,52 1000,44 L1000,100 Z"/></svg>
     <div class="band__inner about__inner">
-      <p class="label">Regie&nbsp;· Kamera&nbsp;· Dokumentarfilm&nbsp;· Imagefilm&nbsp;· Werbefilm</p>
-      <div class="knock"><p class="big-serif reveal">Immer im Geschehen.<br>Mit der Kamera nah an den Menschen und am Leben.</p></div>
+      <p class="label" data-en="Directing&nbsp;· Camera&nbsp;· Documentary&nbsp;· Corporate film&nbsp;· Commercials">Regie&nbsp;· Kamera&nbsp;· Dokumentarfilm&nbsp;· Imagefilm&nbsp;· Werbefilm</p>
+      <div class="knock"><p class="big-serif reveal" data-en="Always in the thick of it.<br>With the camera close to people and to life.">Immer im Geschehen.<br>Mit der Kamera nah an den Menschen und am Leben.</p></div>
       <div class="about__row">
-        <div class="knock"><p class="big-serif big-serif--sm reveal">Für Geschichten, die es wert sind, erzählt zu werden.</p></div>
+        <div class="knock"><p class="big-serif big-serif--sm reveal" data-en="For stories worth telling.">Für Geschichten, die es wert sind, erzählt zu werden.</p></div>
       </div>
     </div>
   </section>
@@ -283,9 +284,9 @@
 
   <!-- ============ ARBEITEN: verstreute Bilder, die beim Scrollen
        unterschiedlich schnell nach oben treiben. Klick = Video. ============ -->
-  <section class="work band band--blood" id="arbeiten" data-scene="Arbeiten" aria-label="Arbeiten">
+  <section class="work band band--blood" id="arbeiten" data-scene="Arbeiten" aria-label="Arbeiten" data-en-aria="Work">
     <div class="work__stage" id="workStage">
-      <p class="work__hint label">Arbeiten — Bild anklicken für das ganze Video</p>
+      <p class="work__hint label" data-en="Work — click an image to watch the full video">Arbeiten — Bild anklicken für das ganze Video</p>
       <div class="work__field" id="workField"><!-- wird von script.js gefüllt --></div>
     </div>
   </section>
@@ -293,18 +294,18 @@
   <!-- ============ LAUFSCHRIFT + STILL-COLLAGE ============ -->
   <section class="reel band band--blood" id="was-ich-mache" data-scene="Was ich mache" aria-labelledby="servicesTitle">
     <header class="reel__head band__inner">
-      <h2 class="label reel__label" id="servicesTitle">Was ich mache — Hinter der Kamera</h2>
+      <h2 class="label reel__label" id="servicesTitle" data-en="What I do — Behind the camera">Was ich mache — Hinter der Kamera</h2>
     </header>
     <div class="reel__collage">
-      <span class="scatter scatter--k" data-par="-0.18" aria-hidden="true">Kamera</span>
-      <span class="scatter scatter--r" data-par="0.14" aria-hidden="true">Regie</span>
-      <span class="scatter scatter--d" data-par="-0.08" aria-hidden="true">Doku</span>
-      <span class="scatter scatter--w" data-par="0.2" aria-hidden="true">Werbung</span>
-      <span class="scatter scatter--i" data-par="-0.25" aria-hidden="true">Image</span>
-      <span class="scatter scatter--t" data-par="0.1" aria-hidden="true">Ton</span>
-      <div class="reel__card reel__card--a fx fx--rain" data-par="-0.12" role="button" tabindex="0" aria-label="Regen am Fluss starten"><img src="img/making-picknick.webp" alt="Making-of: Dreh am Fluss mit Kamera und Tonangel" width="1600" height="1000"><canvas class="fx__rain" aria-hidden="true"></canvas></div>
-      <div class="reel__card reel__card--b fx fx--lamp" data-par="0.10" role="button" tabindex="0" aria-label="Licht im Wohnzimmer an- und ausschalten"><img src="img/making-holzstube.webp" alt="Making-of: Interview-Setup mit Licht in einer Holzstube" width="900" height="1200"><img class="fx__off" src="img/making-holzstube-aus.webp" alt="" aria-hidden="true" width="900" height="1200"></div>
-      <img class="reel__card reel__card--c" id="greenCard" data-par="-0.22" src="img/making-greenscreen.webp" alt="Making-of: Greenscreen-Dreh mit Filmklappe und Tonangel" width="900" height="1200">
+      <span class="scatter scatter--k" aria-hidden="true" data-en="Camera">Kamera</span>
+      <span class="scatter scatter--r" aria-hidden="true" data-en="Directing">Regie</span>
+      <span class="scatter scatter--d" aria-hidden="true" data-en="Docs">Doku</span>
+      <span class="scatter scatter--w" aria-hidden="true" data-en="Ads">Werbung</span>
+      <span class="scatter scatter--i" aria-hidden="true" data-en="Brand">Image</span>
+      <span class="scatter scatter--t" aria-hidden="true" data-en="Sound">Ton</span>
+      <div class="reel__card reel__card--a fx fx--rain" data-par="-0.12" role="button" tabindex="0" aria-label="Regen am Fluss starten" data-en-aria="Make it rain by the river"><img src="img/making-picknick.webp" alt="Making-of: Dreh am Fluss mit Kamera und Tonangel" data-en-alt="Making-of: shooting by the river with camera and boom pole" width="1600" height="1000"><canvas class="fx__rain" aria-hidden="true"></canvas></div>
+      <div class="reel__card reel__card--b fx fx--lamp" data-par="0.10" role="button" tabindex="0" aria-label="Licht im Wohnzimmer an- und ausschalten" data-en-aria="Switch the living-room light on and off"><img src="img/making-holzstube.webp" alt="Making-of: Interview-Setup mit Licht in einer Holzstube" data-en-alt="Making-of: interview set-up with lights in a wood-panelled room" width="900" height="1200"><img class="fx__off" src="img/making-holzstube-aus.webp" alt="" aria-hidden="true" width="900" height="1200"></div>
+      <img class="reel__card reel__card--c" id="greenCard" data-par="-0.22" src="img/making-greenscreen.webp" alt="Making-of: Greenscreen-Dreh mit Filmklappe und Tonangel" data-en-alt="Making-of: green-screen shoot with clapperboard and boom pole" width="900" height="1200">
     </div>
   </section>
 
@@ -315,17 +316,17 @@
       <span class="anchor" id="ueber-mich"></span>
       <div class="aboutme" id="aboutme">
         <figure class="aboutme__photo" id="focusFrame">
-          <img src="img/jule-portrait.webp" alt="Porträt von Jule Buchmann im Strickpullover auf einem Teppich" width="1350" height="1080" id="focusImg">
+          <img src="img/jule-portrait.webp" alt="Porträt von Jule Buchmann im Strickpullover auf einem Teppich" data-en-alt="Portrait of Jule Buchmann in a knitted jumper lying on a rug" width="1350" height="1080" id="focusImg">
           <span class="vf" id="viewfinder" aria-hidden="true">
             <i class="vf__c vf__c--tl"></i><i class="vf__c vf__c--tr"></i><i class="vf__c vf__c--bl"></i><i class="vf__c vf__c--br"></i>
             <i class="vf__af" id="vfAf"></i>
           </span>
         </figure>
         <div class="aboutme__text" id="aboutText">
-          <p class="label">Über mich</p>
+          <p class="label" data-en="About me">Über mich</p>
           <h2 class="aboutme__name" id="aboutTitle">Jule Buchmann</h2>
-          <p>Ich komme aus Bern und studiere Multimedia Production an der FHGR mit Schwerpunkt Dokumentarfilm. Mich interessieren Menschen, ihre Geschichten und die Details, die man auf den ersten Blick leicht übersieht. Und Kameras sowieso.</p>
-          <p>Ich arbeite am liebsten hinter der Kamera – dokumentarisch, visuell und überall dort, wo aus Beobachtungen Bilder werden.</p>
+          <p data-en="I’m from Bern and study Multimedia Production at FHGR, majoring in documentary film. I’m interested in people, their stories and the details that are easy to miss at first glance. And cameras, obviously.">Ich komme aus Bern und studiere Multimedia Production an der FHGR mit Schwerpunkt Dokumentarfilm. Mich interessieren Menschen, ihre Geschichten und die Details, die man auf den ersten Blick leicht übersieht. Und Kameras sowieso.</p>
+          <p data-en="I’m happiest behind the camera – documentary, visual, and wherever observations turn into images.">Ich arbeite am liebsten hinter der Kamera – dokumentarisch, visuell und überall dort, wo aus Beobachtungen Bilder werden.</p>
         </div>
       </div>
     </div>
@@ -334,14 +335,14 @@
   <!-- ============ KONTAKT ============ -->
   <section class="contact band band--blood" id="kontakt" data-scene="Kontakt" aria-label="Kontakt">
     <div class="marquee marquee--warp marquee--knock" data-speed="0.5" data-start="scroll" aria-hidden="true">
-      <div class="marquee__track"><span>Was willst du erzählen?</span></div>
+      <div class="marquee__track"><span data-en="What’s your story?">Was willst du erzählen?</span></div>
     </div>
     <div class="band__inner contact__inner">
       <div class="mailbox">
         <button class="contact__mail" type="button" id="mailBtn" aria-haspopup="true" aria-expanded="false" aria-controls="mailMenu">jule.buchmann@bluewin.ch</button>
         <div class="mailmenu" id="mailMenu" hidden>
-          <button class="mailmenu__item" type="button" id="mailCopy">Adresse kopieren</button>
-          <a class="mailmenu__item" href="mailto:jule.buchmann@bluewin.ch">Mail schreiben</a>
+          <button class="mailmenu__item" type="button" id="mailCopy" data-en="Copy address">Adresse kopieren</button>
+          <a class="mailmenu__item" href="mailto:jule.buchmann@bluewin.ch" data-en="Write an email">Mail schreiben</a>
         </div>
       </div>
     </div>
@@ -351,11 +352,11 @@
   <footer class="footer" data-scene="Abspann">
     <div class="footer__bar">
       <span>© 2026 Jule Buchmann</span>
-      <span>Bern, Schweiz</span>
+      <span data-en="Bern, Switzerland">Bern, Schweiz</span>
     </div>
     <div class="footer__legal">
-      <p><strong>Impressum</strong> Jule Buchmann · Neuhausweg 43 · 3097 Liebefeld · Schweiz · <a href="mailto:jule.buchmann@bluewin.ch">jule.buchmann@bluewin.ch</a></p>
-      <p><strong>Datenschutz</strong> Diese Website verwendet keine Cookies, kein Tracking und lädt keine Inhalte von Drittanbietern, mit einer Ausnahme: Die Videos werden über den Speicherdienst Cloudflare R2 (Cloudflare, Inc., USA; Speicherort Europa) ausgeliefert. Beim Abspielen erhält Cloudflare dafür technisch notwendig deine IP-Adresse. Die Schriften liegen auf dem eigenen Server. Beim Aufruf speichert der Hoster Infomaniak Network AG (Schweiz) technisch notwendige Zugriffsdaten wie IP-Adresse, Datum, Uhrzeit und Browser in Logfiles, um Betrieb und Sicherheit der Seite zu gewährleisten. Wenn du mir eine Mail schreibst, verwende ich deine Angaben nur, um deine Anfrage zu beantworten, und gebe sie nicht weiter. Du kannst jederzeit Auskunft über deine Daten sowie deren Berichtigung oder Löschung verlangen: jule.buchmann@bluewin.ch.</p>
+      <p data-en="<strong>Legal notice</strong> Jule Buchmann · Neuhausweg 43 · 3097 Liebefeld · Switzerland · <a href=&quot;mailto:jule.buchmann@bluewin.ch&quot;>jule.buchmann@bluewin.ch</a>"><strong>Impressum</strong> Jule Buchmann · Neuhausweg 43 · 3097 Liebefeld · Schweiz · <a href="mailto:jule.buchmann@bluewin.ch">jule.buchmann@bluewin.ch</a></p>
+      <p data-en="<strong>Privacy</strong> This website uses no cookies, no tracking and loads no third-party content, with one exception: the videos are delivered via the storage service Cloudflare R2 (Cloudflare, Inc., USA; storage location Europe). When a video plays, Cloudflare technically needs your IP address to deliver it. The fonts are hosted on this server. When you visit, the host Infomaniak Network AG (Switzerland) stores technically necessary access data such as IP address, date, time and browser in log files to keep the site running and secure. If you email me, I only use your details to answer your request and never pass them on. You can ask at any time for information about your data or for it to be corrected or deleted: jule.buchmann@bluewin.ch."><strong>Datenschutz</strong> Diese Website verwendet keine Cookies, kein Tracking und lädt keine Inhalte von Drittanbietern, mit einer Ausnahme: Die Videos werden über den Speicherdienst Cloudflare R2 (Cloudflare, Inc., USA; Speicherort Europa) ausgeliefert. Beim Abspielen erhält Cloudflare dafür technisch notwendig deine IP-Adresse. Die Schriften liegen auf dem eigenen Server. Beim Aufruf speichert der Hoster Infomaniak Network AG (Schweiz) technisch notwendige Zugriffsdaten wie IP-Adresse, Datum, Uhrzeit und Browser in Logfiles, um Betrieb und Sicherheit der Seite zu gewährleisten. Wenn du mir eine Mail schreibst, verwende ich deine Angaben nur, um deine Anfrage zu beantworten, und gebe sie nicht weiter. Du kannst jederzeit Auskunft über deine Daten sowie deren Berichtigung oder Löschung verlangen: jule.buchmann@bluewin.ch.</p>
     </div>
   </footer>
 </main>
@@ -365,16 +366,16 @@
   <div class="player__frame">
     <div class="player__top">
       <p class="player__meta" id="plMeta"></p>
-      <button class="player__close" type="button" id="plClose" aria-label="Schliessen">Schliessen <svg class="ico" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true" focusable="false"><path d="M3 3 13 13M13 3 3 13"/></svg></button>
+      <button class="player__close" type="button" id="plClose" aria-label="Schliessen" data-en-aria="Close"><span data-en="Close">Schliessen</span> <svg class="ico" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true" focusable="false"><path d="M3 3 13 13M13 3 3 13"/></svg></button>
     </div>
     <div class="player__stage">
       <video class="player__video" id="plVideo" controls playsinline preload="none"></video>
       <div class="player__loading" id="plLoading" hidden></div>
       <div class="player__msg" id="plMsg" hidden>
         <div class="player__msgbox">
-          <p class="player__msglabel">In Arbeit</p>
-          <p class="player__msgtitle">Hier kommt bald etwas.</p>
-          <p class="player__msgtext">Dieses Projekt ist gerade noch in Arbeit. Schau bald wieder vorbei.</p>
+          <p class="player__msglabel" data-en="In progress">In Arbeit</p>
+          <p class="player__msgtitle" data-en="Something’s coming soon.">Hier kommt bald etwas.</p>
+          <p class="player__msgtext" data-en="This project is still in progress. Check back soon.">Dieses Projekt ist gerade noch in Arbeit. Schau bald wieder vorbei.</p>
         </div>
       </div>
     </div>
@@ -384,15 +385,15 @@
         <p id="plDesc"></p>
       </div>
       <div class="player__navs">
-        <button class="player__nav" type="button" id="plFull" aria-label="Video im Vollbild">Vollbild <svg class="ico" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true" focusable="false"><path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4"/></svg></button>
-        <button class="player__nav" type="button" id="plPrev" aria-label="Vorheriges Projekt"><svg class="ico" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true" focusable="false"><path d="M14 8H2M7 3 2 8l5 5"/></svg> Zurück</button>
+        <button class="player__nav" type="button" id="plFull" aria-label="Video im Vollbild" data-en-aria="Full-screen video"><span data-en="Full screen">Vollbild</span> <svg class="ico" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true" focusable="false"><path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4"/></svg></button>
+        <button class="player__nav" type="button" id="plPrev" aria-label="Vorheriges Projekt" data-en-aria="Previous project"><svg class="ico" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true" focusable="false"><path d="M14 8H2M7 3 2 8l5 5"/></svg> <span data-en="Previous">Zurück</span></button>
         <span class="player__count" id="plCount"></span>
-        <button class="player__nav" type="button" id="plNext" aria-label="Nächstes Projekt">Weiter <svg class="ico" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true" focusable="false"><path d="M2 8h12M9 3l5 5-5 5"/></svg></button>
+        <button class="player__nav" type="button" id="plNext" aria-label="Nächstes Projekt" data-en-aria="Next project"><span data-en="Next">Weiter</span> <svg class="ico" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true" focusable="false"><path d="M2 8h12M9 3l5 5-5 5"/></svg></button>
       </div>
     </div>
   </div>
 </dialog>
 
-<script src="script.js?v=1028"></script>
+<script src="script.js?v=1126"></script>
 </body>
 </html>
